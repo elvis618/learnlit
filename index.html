@@ -1563,6 +1563,7 @@
         <button type="button" data-close-modal="auth-modal" class="w-8 h-8 rounded-lg bg-parchment-100 text-forest-950 font-bold">&times;</button>
       </div>
       <div id="auth-current-status" class="hidden p-3 rounded-xl bg-parchment-100 text-xs text-forest-950"></div>
+      <div class="p-3 rounded-xl border border-amberlit-300 bg-amberlit-50 text-xs text-ink-800">Account and teacher-approval records are currently stored in this browser only. This preview is not yet secure for real passwords or cross-device teacher verification. A server-side authentication service and database must be connected before public launch.</div>
       <div id="auth-mode-tabs" class="flex gap-2">
         <button type="button" id="auth-login-mode" class="flex-1 px-3 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold">Log in</button>
         <button type="button" id="auth-register-mode" class="flex-1 px-3 py-2 rounded-xl bg-parchment-200 text-forest-950 text-xs font-bold">Create account</button>
@@ -3144,7 +3145,7 @@
           if (!account || account.passwordHash !== digest) throw new Error('Email or password is incorrect.');
           currentAccountEmail = email;
           sessionStorage.setItem('learnlit_active_account', email);
-          updateAuthHeader(); closeModal('auth-modal');
+          updateAuthHeader(); updateLiveClassAccess(); closeModal('auth-modal');
           const status = account.role === 'teacher' ? 'Your account is verified as a teacher.' : account.role === 'guest' ? 'Guest Mode: your teacher application awaits administrator verification. Live classes remain locked.' : 'You are logged in as a learner.';
           showToast('Welcome to Learn.lit', status);
         }
