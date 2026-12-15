@@ -997,8 +997,7 @@
                 <div id="o1o-student-tile" class="relative rounded-2xl bg-forest-900 border border-forest-700 overflow-hidden min-h-[185px] flex flex-col justify-between transition-all">
                   <div class="relative z-10 flex items-center justify-between p-2.5 bg-gradient-to-b from-ink-900/80 to-transparent">
                     <span class="px-2.5 py-0.5 rounded-full bg-forest-800 text-parchment-50 border border-forest-600 text-[10px] font-extrabold uppercase">Student</span>
-                    <span id="o1o-student-feed-status" class="px-2 py-0.5 rounded-full bg-forest-950/90 text-[10px] font-bold text-emerald-300 border border-forest-700">Feed: ON</span>
-                  </div>
+                    <span id="o1o-student-feed-status" class="px-2 py-0.5 rounded-full bg-forest-950/90 text-[10px] font-bold text-emerald-300 border border-forest-700">Feed: ON</span>                  </div>
                   <div class="relative z-10 p-3 text-center my-auto">
                     <div class="w-11 h-11 rounded-full bg-forest-700/70 border border-forest-500/60 flex items-center justify-center font-serif text-base font-extrabold text-parchment-50 mx-auto mb-1.5">
                       S
@@ -1997,8 +1996,7 @@
               'Maagizo ya kumeza dawa mara tatu kwa siku.'
             ],
             correct: 0,
-            explanation: 'Sajili ya bungeni hutumia itifaki rasmi na msamiati wa mijadala ya kisheria.'
-          }
+            explanation: 'Sajili ya bungeni hutumia itifaki rasmi na msamiati wa mijadala ya kisheria.'          }
         ],
         chapters: [
           { time: '00:00', title: 'Sajili Sita za Lugha', caption: 'Linganisha msamiati na mtindo wa kila muktadha wa kijamii.' },
@@ -2473,7 +2471,7 @@
       annualDiscountPct: 25
     };
 
-    let ownerAuth = { pin: '1234' };
+    let ownerAuth = { pin: '' }; // Admin access disabled until secure server-side authentication is configured.
     let learnerAccounts = [];
     let teacherVerificationRequests = [];
     let currentAccountEmail = '';
@@ -2766,7 +2764,7 @@
       document.getElementById('owner-pin-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const pinVal = (document.getElementById('owner-pin-input')?.value || '').trim();
-        if (pinVal === String(ownerAuth.pin || '1234')) {
+        if (ownerAuth.pin && pinVal === String(ownerAuth.pin)) {
           unlockOwnerFlag();
           closeModal('owner-pin-modal');
           openAdminStudio(pendingAdminTab || 'credentials');
@@ -2997,8 +2995,7 @@
     }
 
     async function handleAccountSubmit(e) {
-      e.preventDefault();
-      const email = (document.getElementById('auth-email').value || '').trim().toLowerCase();
+      e.preventDefault();      const email = (document.getElementById('auth-email').value || '').trim().toLowerCase();
       const password = document.getElementById('auth-password').value || '';
       const btn = document.getElementById('auth-submit-btn');
       btn.disabled = true; btn.textContent = 'Please wait…';
@@ -3997,8 +3994,7 @@
 
     // =========================================================================
     // 14. 1-ON-1 INTERACTIVE ONLINE VIDEO CLASS
-    // =========================================================================
-    function renderOpenSlotsChips() {
+    // =========================================================================    function renderOpenSlotsChips() {
       const box = document.getElementById('o1o-open-slots-chips');
       if (!box) return;
       box.innerHTML = openOneOnOneSlots.map(s => `
@@ -4840,19 +4836,19 @@
     // verification rather than presenting unverified detail as official.
     const CBC_CATALOGUE = {
       junior: [
-        { area: 'Languages', subjects: ['English', 'Kiswahili / Kenya Sign Language'] },
-        { area: 'STEM', subjects: ['Mathematics', 'Integrated Science', 'Agriculture & Nutrition', 'Pre-Technical Studies'] },
+        { area: 'Languages', subjects: ['English', 'Kiswahili'] },
+        { area: 'STEM & Applied Learning', subjects: ['Mathematics', 'Integrated Science', 'Agriculture', 'Pre-Technical Studies'] },
         { area: 'Social Sciences', subjects: ['Social Studies'] },
         { area: 'Religious Education', subjects: ['Christian Religious Education (CRE)', 'Islamic Religious Education (IRE)', 'Hindu Religious Education (HRE)'] },
-        { area: 'Creative Arts & Sports', subjects: ['Creative Arts', 'Physical Education'] },
-        { area: 'Health Education', subjects: ['Health Education'] }
+        { area: 'Creative Arts & Sports', subjects: ['Creative Arts and Sports'] },
+        { area: 'Optional Languages', subjects: ['Arabic', 'French', 'German', 'Indigenous Language', 'Mandarin'] }
       ],
       senior: [
-        { area: 'STEM Pathway', subjects: ['Core Mathematics', 'Essential Mathematics', 'Advanced Mathematics', 'Biology', 'Chemistry', 'Physics', 'General Science', 'Computer Studies', 'Agriculture', 'Building & Construction', 'Electricity & Electronics', 'Power Mechanics', 'Woodwork', 'Metalwork'] },
-        { area: 'Social Sciences Pathway', subjects: ['History & Citizenship', 'Geography', 'Christian Religious Education', 'Islamic Religious Education', 'Business Studies', 'Economics'] },
-        { area: 'Arts & Sports Science Pathway', subjects: ['Music & Dance', 'Fine Arts', 'Theatre & Film', 'Sports & Recreation', 'Physical Education'] },
-        { area: 'Languages & Literature', subjects: ['English', 'Kiswahili', 'Kenyan Sign Language', 'Indigenous Languages', 'Foreign Languages', 'Literature'] },
-        { area: 'Applied / Technical Studies', subjects: ['Computer Science', 'Media Technology', 'Marine & Fisheries Technology', 'Food & Nutrition', 'Fashion & Design', 'Aviation Technology', 'Graphic Design'] }
+        { area: 'Core Subjects & Learning', subjects: ['English', 'Kiswahili', 'Core Mathematics', 'Essential Mathematics', 'Community Service Learning'] },
+        { area: 'STEM Pathway', subjects: ['Biology', 'Chemistry', 'Physics', 'General Science', 'Agriculture', 'Computer Studies', 'Information Communication Technology', 'Home Science', 'Aviation', 'Building Construction', 'Electricity', 'Marine & Fisheries Technology', 'Media Technology', 'Metalwork', 'Power Mechanics', 'Woodwork'] },
+        { area: 'Social Sciences Pathway', subjects: ['Business Studies', 'Geography', 'History & Citizenship', 'Literature in English', 'Fasihi ya Kiswahili', 'Indigenous Languages', 'Arabic', 'French', 'German', 'Mandarin Chinese'] },
+        { area: 'Arts & Sports Science Pathway', subjects: ['Fine Arts', 'Music and Dance', 'Physical Education', 'Sports and Recreation', 'Theatre and Film'] },
+        { area: 'Religious Education', subjects: ['Christian Religious Education', 'Islamic Religious Education', 'Hindu Religious Education'] }
       ]
     };
 
@@ -4887,6 +4883,78 @@
       }
     };
 
+    // Broad subject starter packs. These are introductory learning notes and
+    // practice prompts, not a substitute for the grade-specific KICD design.
+    const CBC_EXTRA_STARTERS = {
+      'English': ['Reading and comprehension','Grammar and sentence construction','Writing and communication'],
+      'Kiswahili / Kenya Sign Language': ['Ufahamu na usomaji','Sarufi na matumizi ya lugha','Uandishi na mawasiliano'],
+      'Agriculture & Nutrition': ['Soil and water conservation','Crop and livestock production','Food, nutrition and hygiene'],
+      'Pre-Technical Studies': ['Design and problem solving','Materials, tools and safety','Basic enterprise and digital skills'],
+      'Social Studies': ['People and the environment','Citizenship and governance','Culture, resources and development'],
+      'Christian Religious Education (CRE)': ['The Bible and its teachings','Christian values and relationships','Faith in daily life'],
+      'Islamic Religious Education (IRE)': ['Qur’an and Hadith','Worship and moral conduct','Islam in everyday life'],
+      'Hindu Religious Education (HRE)': ['Hindu beliefs and teachings','Values and worship','Living responsibly'],
+      'Creative Arts': ['Elements and principles of art','Music, movement and performance','Creating and appreciating artworks'],
+      'Physical Education': ['Movement skills','Fitness and wellbeing','Games, teamwork and fair play'],
+      'Health Education': ['Personal hygiene and health','Nutrition and healthy choices','Safety and community wellbeing'],
+      'Core Mathematics': ['Number and algebra','Functions, geometry and measurement','Statistics and probability'],
+      'Essential Mathematics': ['Everyday numeracy','Money, measurement and data','Reasoning and problem solving'],
+      'Advanced Mathematics': ['Algebraic methods','Functions and calculus foundations','Vectors, statistics and modelling'],
+      'Biology': ['Cell biology and organisation','Nutrition, transport and ecology','Reproduction, genetics and evolution'],
+      'Chemistry': ['Matter and atomic structure','Chemical bonding and reactions','Acids, bases and quantitative chemistry'],
+      'Physics': ['Measurement and mechanics','Waves, electricity and magnetism','Energy and modern applications'],
+      'General Science': ['Scientific investigation','Living and non-living systems','Matter, energy and the environment'],
+      'Computer Studies': ['Computer systems','Algorithms and programming','Data, networks and digital citizenship'],
+      'History & Citizenship': ['Historical sources and chronology','Kenya and world history','Rights, responsibilities and governance'],
+      'Geography': ['Maps and geographical skills','Physical and human environments','Resources, population and sustainability'],
+      'Business Studies': ['Entrepreneurship and business ideas','Markets, production and management','Money, records and customer care'],
+      'Economics': ['Scarcity and choice','Demand, supply and markets','Production, income and development'],
+      'Music & Dance': ['Elements of music','Performance and composition','Dance, culture and appreciation'],
+      'Fine Arts': ['Drawing and visual elements','Colour, form and composition','Art materials and appreciation'],
+      'Theatre & Film': ['Story, script and character','Performance and production','Film language and audience'],
+      'Sports & Recreation': ['Physical fitness','Skills, tactics and rules','Leadership, safety and recreation'],
+      'English': ['Reading and comprehension','Grammar and sentence construction','Writing and communication'],
+      'Kiswahili': ['Ufahamu na fasihi','Sarufi na matumizi ya lugha','Uandishi na mawasiliano'],
+      'Literature': ['Literary genres and forms','Character, theme and style','Interpretation and response'],
+      'Agriculture': ['Soil and crop science','Livestock and farm management','Agribusiness and sustainability'],
+      'Home Science': ['Food and nutrition','Textiles, clothing and home care','Family health and resource management'],
+      'Building & Construction': ['Drawing and construction planning','Building materials','Structures and site safety'],
+      'Electricity & Electronics': ['Electrical quantities and circuits','Components and measurement','Electrical safety and applications'],
+      'Power Mechanics': ['Engines and power systems','Machine components','Maintenance and safety'],
+      'Woodwork': ['Wood properties and selection','Tools, joints and making','Finishing and workshop safety'],
+      'Metalwork': ['Metal properties','Marking, shaping and joining','Finishing and workshop safety'],
+      'Music and Dance': ['Elements of music','Performance and composition','Dance, culture and appreciation'],
+      'Fine Arts': ['Drawing and visual elements','Colour, form and composition','Art materials and appreciation'],
+      'Theatre and Film': ['Story, script and character','Performance and production','Film language and audience'],
+      'Physical Education': ['Movement skills','Fitness and wellbeing','Games, teamwork and fair play'],
+      'Sports and Recreation': ['Physical fitness','Skills, tactics and rules','Leadership, safety and recreation'],
+      'Kiswahili / Kenya Sign Language': ['Language and communication','Vocabulary and expression','Culture and interpretation'],
+      'Kenyan Sign Language': ['Visual communication','Vocabulary and grammar','Deaf culture and inclusion'],
+      'Indigenous Languages': ['Listening and speaking','Oral literature and vocabulary','Reading, writing and culture'],
+      'Foreign Languages': ['Everyday vocabulary','Listening and conversation','Reading and writing'],
+      'Christian Religious Education': ['Biblical foundations','Christian teachings and values','Ethics and service'],
+      'Islamic Religious Education': ['Qur’an and Hadith','Worship and moral conduct','Islamic history and society'],
+      'Hindu Religious Education': ['Hindu beliefs and teachings','Values and worship','Living responsibly'],
+      'Computer Science': ['Computational thinking','Programming and data','Networks, systems and ethics'],
+      'Media Technology': ['Media forms and messages','Digital production','Media ethics and audience'],
+      'Marine & Fisheries Technology': ['Aquatic ecosystems','Fishing and aquaculture','Processing and sustainability'],
+      'Food & Nutrition': ['Nutrients and balanced diets','Food preparation and hygiene','Meal planning and health'],
+      'Fashion & Design': ['Design principles','Textiles and garment construction','Presentation and enterprise'],
+      'Aviation Technology': ['Principles of flight','Aircraft systems and operations','Aviation safety'],
+      'Graphic Design': ['Visual communication','Typography and layout','Digital design and portfolio']
+    };
+    Object.entries(CBC_EXTRA_STARTERS).forEach(([subject, topics]) => {
+      if (CBC_SUBJECT_STARTERS[subject]) return;
+      CBC_SUBJECT_STARTERS[subject] = {
+        summary: `${subject} develops relevant knowledge, practical skills, values and problem-solving abilities. Use the topic map below as an introductory revision guide, then follow the exact grade-specific KICD curriculum design.`,
+        strands: topics.map((name, i) => ({ name: `Foundation topic ${i + 1}: ${name}`, subs: [`Key concepts and vocabulary in ${name.toLowerCase()}`, `Examples and applications of ${name.toLowerCase()}`, `Practice, reflection and responsible use`] })),
+        questions: [
+          { type: 'mcq', q: `Which approach best supports learning in ${subject}?`, options: ['Memorising without understanding', 'Combining explanation, practice and reflection', 'Avoiding questions', 'Ignoring feedback'], answer: 1, why: 'Understanding improves when learners connect ideas with practice and reflect on feedback.' },
+          { type: 'short', q: `Explain one way knowledge of ${subject} can be applied in everyday life.`, answer: 'A relevant example with a clear explanation.', marking: 'Award credit for a suitable example and a clear link to the subject.' }
+        ]
+      };
+    });
+
     let cbcActiveLevel = 'junior';
     let cbcActiveArea = '';
     let cbcActiveSubject = '';
@@ -4898,7 +4966,7 @@
       juniorTab.dataset.bound = '1';
       juniorTab.addEventListener('click', () => setCBCLevel('junior'));
       seniorTab.addEventListener('click', () => setCBCLevel('senior'));
-      document.getElementById('cbc-grade-select')?.addEventListener('change', () => renderCBCContent());
+      document.getElementById('cbc-grade-select')?.addEventListener('change', () => { cbcActiveSubject = ''; renderCBCSubjects(); });
       renderCBCNavigator();
     }
 
@@ -4925,8 +4993,7 @@
       renderCBCNavigator();
     }
 
-    function renderCBCNavigator() {
-      const areasBox = document.getElementById('cbc-areas-list');
+    function renderCBCNavigator() {      const areasBox = document.getElementById('cbc-areas-list');
       if (!areasBox) return;
       const areas = CBC_CATALOGUE[cbcActiveLevel] || [];
       if (!cbcActiveArea || !areas.some(a => a.area === cbcActiveArea)) cbcActiveArea = areas[0]?.area || '';
@@ -4972,7 +5039,7 @@
       const strandHtml = starter ? starter.strands.map((strand, i) => `
         <details class="rounded-xl border border-parchment-200 bg-parchment-50 p-3" ${i === 0 ? 'open' : ''}>
           <summary class="cursor-pointer font-bold text-sm text-forest-950">${i + 1}. ${escapeHtml(strand.name)}</summary>
-          <ul class="list-disc pl-5 mt-2 space-y-1 text-xs text-ink-800/80">${strand.subs.map(sub => `<li>${escapeHtml(sub)}</li>`).join('')}</ul>
+          <ul class="list-disc pl-5 mt-2 space-y-1 text-xs text-ink-800/80">${strand.subs.map(sub => `<li>${escapeHtml(sub)}</li>`).join('')}</ul><p class="mt-3 text-xs leading-relaxed text-ink-800/75"><strong>Study note:</strong> Focus on the meaning of the key terms, explain the main idea in your own words, identify a real-life example, and practise applying the concept to a new situation.</p>
         </details>`).join('') : `<div class="p-4 rounded-xl bg-parchment-50 border border-dashed border-parchment-300 text-xs text-ink-800/70">The grade-specific strands and sub-strands for <strong>${escapeHtml(cbcActiveSubject)}</strong> are being prepared for curriculum verification and upload. This subject is already included in the navigation structure.</div>`;
       const questions = starter ? starter.questions.map((item, i) => item.type === 'mcq' ? `
         <div class="p-4 rounded-xl border border-parchment-200 space-y-2" data-cbc-question="${i}">
@@ -4997,11 +5064,12 @@
         </div>
         <section class="mt-5"><h4 class="font-serif text-xl font-bold text-forest-950">Subject overview</h4>
           <p class="text-sm text-ink-800/80 leading-relaxed mt-2">${escapeHtml(starter?.summary || 'This subject supports the knowledge, practical skills, values and competencies described in the CBC curriculum. Grade-specific notes will be added as the subject content is verified.')}</p></section>
-        <section class="mt-6"><h4 class="font-serif text-xl font-bold text-forest-950 mb-3">3. Strands &amp; Sub-strands</h4><div class="space-y-2">${strandHtml}</div></section>
+        <section class="mt-6"><h4 class="font-serif text-xl font-bold text-forest-950 mb-3">3. Topic map / Strands &amp; Sub-strands</h4><p class="text-[11px] text-ink-800/60 mb-2">Starter topic maps are revision guides. Confirm the exact strand and sub-strand wording in the official grade design.</p><div class="space-y-2">${strandHtml}</div></section>
         <section class="mt-6"><h4 class="font-serif text-xl font-bold text-forest-950 mb-2">4. Summary Notes</h4>
           <div class="p-4 rounded-xl bg-amberlit-100/60 border border-amberlit-200 text-sm text-forest-950 leading-relaxed">${escapeHtml(starter ? starter.summary : 'Summary notes for this subject and grade will be added here, organised by strand and sub-strand.')}</div></section>
         <section class="mt-6"><h4 class="font-serif text-xl font-bold text-forest-950 mb-2">5. Evaluation Questions</h4>
           <p class="text-xs text-ink-800/65 mb-3">Select an option for multiple-choice items or type a response for written questions.</p><div class="space-y-3">${questions}</div></section>
+        <section class="mt-6 p-4 rounded-xl border border-parchment-200 bg-white"><h4 class="font-bold text-sm text-forest-950">Official curriculum reference</h4><p class="text-xs text-ink-800/70 mt-1">Use KICD's curriculum library to confirm the exact grade-specific strands, sub-strands and learning outcomes.</p><div class="flex flex-wrap gap-3 mt-3 text-xs font-bold"><a class="text-forest-800 underline" href="https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/" target="_blank" rel="noopener">Junior School designs</a><a class="text-forest-800 underline" href="https://kicd.ac.ke/cbc-materials/curriculum-designs/senior-school-designs/" target="_blank" rel="noopener">Senior School designs</a></div></section>
       `;
       if (starter) {
         starter.questions.forEach((item, i) => {
