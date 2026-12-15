@@ -844,7 +844,13 @@
           Collaborate live with <strong>Elvis Matika</strong> in a dual-participant Teacher + Student video classroom with Front/Back camera flip, layout switching, a shared bilingual passage whiteboard, countdown timer, live comments, and instant WhatsApp/Email booking.
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-7 items-start">
+                <div id="live-class-access-gate" class="rounded-3xl border border-amberlit-300 bg-white p-6 sm:p-8 shadow-card space-y-3">
+          <div class="flex items-center gap-3"><span class="text-3xl">🔒</span><div><p class="text-xs font-extrabold uppercase tracking-widest text-amberlit-600">Members-only classroom</p><h3 class="font-serif text-2xl font-extrabold text-forest-950">Log in to access live classes</h3></div></div>
+          <p id="live-class-gate-message" class="text-sm text-ink-800">Live classes are available to signed-in learners and administrator-verified teachers only.</p>
+          <div class="flex flex-wrap gap-2"><button type="button" id="live-class-login-btn" class="px-5 py-3 rounded-xl bg-forest-900 text-white text-sm font-bold">Log in / Register</button><span class="px-4 py-3 rounded-xl bg-parchment-100 text-xs text-forest-950">Unverified teacher applicants remain in Guest Mode.</span></div>
+        </div>
+        <div id="live-class-protected-content" class="hidden">
+<div class="grid lg:grid-cols-12 gap-7 items-start">
           <!-- Session Booking Configurator -->
           <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-parchment-200 shadow-card space-y-4">
             <div class="flex items-center justify-between border-b border-parchment-100 pb-3">
@@ -1094,7 +1100,8 @@
           <div id="o1o-bookings-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
         </div>
       </div>
-    </section>
+            </div>
+</section>
 
     <!-- =================================================================== -->
     <!-- 9. BALANCED WEEKLY ROUTINE TIMETABLE (#timetable)                   -->
@@ -1103,8 +1110,8 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-amberlit-600">Monday – Saturday Study Rhythm &bull; Get it all here</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-forest-950 mt-1">Balanced Weekly Routine Timetable</h2>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amberlit-600">Optional Online Revision Sessions &bull; Not the official school timetable</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-forest-950 mt-1">Supplementary Learn.lit Study Sessions</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="timetable-day-filter" aria-label="Filter timetable by day" class="px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-parchment-300 text-xs font-bold text-forest-950">
@@ -1128,7 +1135,14 @@
           Follow a realistic Monday–Saturday schedule balancing <strong>English Language</strong>, <strong>Kiswahili Lugha</strong>, <strong>English Literature</strong>, <strong>Fasihi ya Kiswahili</strong>, <strong>Functional/Insha Writing Lab</strong>, and <strong>Saturday 1-on-1 Live Video Q&amp;A</strong>.
         </div>
 
-        <div id="public-timetable-wrap" class="bg-white rounded-3xl border border-parchment-200 shadow-card overflow-x-auto"></div>
+        <div class="rounded-3xl border border-parchment-200 bg-white p-5 sm:p-6 space-y-5">
+          <div><span class="text-xs font-extrabold uppercase tracking-widest text-amberlit-600">Kenya CBE weekly structure</span><h3 class="font-serif text-2xl font-extrabold text-forest-950">General School Timetables</h3><p class="text-xs text-ink-800/70 mt-1">Illustrative Monday–Friday timetables for Grades 7–9 and Grades 10–12. Senior pathway options are placeholders to be replaced by each learner’s approved subject combination.</p></div>
+          <div class="flex flex-wrap gap-2"><button type="button" id="junior-timetable-tab" class="px-4 py-2.5 rounded-xl bg-forest-900 text-white text-xs font-bold">Junior School · Grades 7–9</button><button type="button" id="senior-timetable-tab" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-forest-950 text-xs font-bold">Senior School · Grades 10–12</button></div>
+          <div id="junior-timetable-panel" class="space-y-3"><h4 class="font-bold text-forest-950">Junior School weekly timetable</h4><p class="text-xs text-ink-800/70">40 lessons per week: 8 per day, 40 minutes each, plus one PPI period.</p><div id="junior-school-timetable" class="overflow-x-auto"></div></div>
+          <div id="senior-timetable-panel" class="hidden space-y-3"><h4 class="font-bold text-forest-950">Senior School weekly timetable</h4><p class="text-xs text-ink-800/70">40 lessons per week: 8 per day, 40 minutes each. Pathway options are selected from STEM, Social Sciences, or Arts &amp; Sports Science.</p><div id="senior-school-timetable" class="overflow-x-auto"></div></div>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs"><div class="rounded-xl bg-parchment-50 p-3"><strong>Daily timing</strong><p class="mt-1">8:00 roll call / assembly · 8:20 lessons begin · 3:20 lessons end.</p></div><div class="rounded-xl bg-parchment-50 p-3"><strong>Breaks</strong><p class="mt-1">10-minute short break, 30-minute mid-morning break and 60-minute lunch break.</p></div></div>
+          <p class="text-[11px] text-ink-800/65">Junior allocations follow KICD learning-area time allocation. Senior core, elective and support allocations follow published 2026 senior-school timetabling guidance; schools must confirm pathway subject combinations.</p>
+        </div><div id="public-timetable-wrap" class="bg-white rounded-3xl border border-parchment-200 shadow-card overflow-x-auto"></div>
       </div>
     </section>
 
@@ -2550,7 +2564,7 @@
       if (storedUnlock) isOwnerUnlocked = true;
       const rememberedEmail = sessionStorage.getItem('learnlit_active_account') || '';
       if (rememberedEmail && learnerAccounts.some(a => a.email === rememberedEmail)) currentAccountEmail = rememberedEmail;
-      updateAuthHeader();
+      updateAuthHeader(); updateLiveClassAccess();
       updateOwnerButtonVisibility();
       applySettingsToDom();
       renderModules();
@@ -2563,6 +2577,7 @@
       syncOneOnOneRoom();
       renderOneOnOneBookings();
       renderTimetable();
+      renderSchoolTimetables();
       renderPricing();
       initCBCNavigator();
 
@@ -2953,12 +2968,13 @@
     // ACCOUNT LOGIN, STUDENT DEFAULTS & ADMIN-APPROVED TEACHER STATUS
     // =========================================================================
     function bindAccountEvents() {
+      document.getElementById('live-class-login-btn')?.addEventListener('click', () => { setAuthMode('login'); openModal('auth-modal'); });
       document.getElementById('auth-header-btn')?.addEventListener('click', () => {
         if (currentAccountEmail) {
           currentAccountEmail = '';
           document.getElementById('verified-teacher-tools-btn')?.classList.add('hidden');
           sessionStorage.removeItem('learnlit_active_account');
-          updateAuthHeader();
+          updateAuthHeader(); updateLiveClassAccess();
           showToast('Logged out', 'Your Learn.lit account has been signed out on this browser.');
         } else {
           setAuthMode('login');
@@ -2977,6 +2993,28 @@
         if (graduate && year) year.value = 'Not applicable (graduate)';
       });
       document.getElementById('auth-form')?.addEventListener('submit', handleAccountSubmit);
+    }
+
+    function getCurrentLearnLitAccount() {
+      return learnerAccounts.find(a => a.email === currentAccountEmail) || null;
+    }
+    function canAccessLiveClasses() {
+      const a = getCurrentLearnLitAccount();
+      return Boolean(a && (a.role === 'student' || a.role === 'teacher'));
+    }
+    function requireLiveClassAccess() {
+      if (canAccessLiveClasses()) return true;
+      showToast('Live classes locked', currentAccountEmail ? 'Guest Mode remains locked until you are verified by the administrator.' : 'Please log in or register as a learner.');
+      if (!currentAccountEmail) { setAuthMode('login'); openModal('auth-modal'); }
+      return false;
+    }
+    function updateLiveClassAccess() {
+      const gate=document.getElementById('live-class-access-gate'), content=document.getElementById('live-class-protected-content');
+      if(!gate||!content)return;
+      const a=getCurrentLearnLitAccount(), allowed=Boolean(a&&(a.role==='student'||a.role==='teacher'));
+      gate.classList.toggle('hidden',allowed); content.classList.toggle('hidden',!allowed);
+      const m=document.getElementById('live-class-gate-message');
+      if(m)m.textContent=!a?'Live classes are available to signed-in learners and administrator-verified teachers only. Visitors must log in first.':a.role==='guest'?'Your teacher application is awaiting administrator verification. You are in Guest Mode and cannot enter live classes yet.':a.role==='teacher'?'Welcome, verified teacher. Your live classroom access is enabled.':'Welcome, learner. Your live classroom access is enabled.';
     }
 
     function setAuthMode(mode) {
@@ -3024,11 +3062,11 @@
               learnerAccounts = learnerAccounts.filter(a => a.id !== account.id);
               throw new Error('Complete all required teacher application details before submitting.');
             }
-            teacherVerificationRequests.push({ id: 'tr-' + Date.now().toString(36), accountId: account.id, name, email, category, course, institution, year: year || 'Not applicable', specificArea, status: 'pending', submittedAt: new Date().toISOString() });
+            teacherVerificationRequests.push({ id: 'tr-' + Date.now().toString(36), accountId: account.id, name, email, category, course, institution, year: year || 'Not applicable', specificArea, status: 'pending', submittedAt: new Date().toISOString() }); account.role = 'guest';
           }
           currentAccountEmail = email;
           sessionStorage.setItem('learnlit_active_account', email);
-          saveState(); updateAuthHeader(); closeModal('auth-modal');
+          saveState(); updateAuthHeader(); updateLiveClassAccess(); closeModal('auth-modal');
           const request = teacherVerificationRequests.find(r => r.email === email && r.status === 'pending');
 
           showToast('Account created', request ? 'Your application is saved for administrator review. You can use learner features while waiting.' : 'Your account is active as a learner.');
@@ -3038,7 +3076,7 @@
           currentAccountEmail = email;
           sessionStorage.setItem('learnlit_active_account', email);
           updateAuthHeader(); closeModal('auth-modal');
-          const status = account.role === 'teacher' ? 'Your account is verified as a teacher.' : teacherVerificationRequests.some(r => r.email === email && r.status === 'pending') ? 'Your teacher request is pending admin review. You remain a student until approved.' : 'You are logged in as a student.';
+          const status = account.role === 'teacher' ? 'Your account is verified as a teacher.' : account.role === 'guest' ? 'Guest Mode: your teacher application awaits administrator verification. Live classes remain locked.' : 'You are logged in as a learner.';
           showToast('Welcome to Learn.lit', status);
         }
       } catch (err) {
@@ -3054,7 +3092,7 @@
       if (!currentAccountEmail) { btn.textContent = 'Log in / Register'; return; }
       const account = learnerAccounts.find(a => a.email === currentAccountEmail);
       if (!account) { currentAccountEmail = ''; btn.textContent = 'Log in / Register'; return; }
-      btn.textContent = `${account.name.split(' ')[0]} · ${account.role === 'teacher' ? 'Teacher' : 'Learner'} · Log out`;
+      btn.textContent = `${account.name.split(' ')[0]} · ${account.role === 'teacher' ? 'Verified Teacher' : account.role === 'guest' ? 'Guest Mode' : 'Learner'} · Log out`;
       let teacherTools = document.getElementById('verified-teacher-tools-btn');
       if (account.role === 'teacher') {
         if (!teacherTools) {
@@ -3087,8 +3125,8 @@
       request.status = approve ? 'approved' : 'rejected';
       request.reviewedAt = new Date().toISOString();
       const account = learnerAccounts.find(a => a.id === request.accountId);
-      if (account) account.role = approve ? 'teacher' : 'student';
-      saveState(); renderTeacherVerificationRequests(); updateAuthHeader();
+      if (account) account.role = approve ? 'teacher' : 'guest';
+      saveState(); renderTeacherVerificationRequests(); updateAuthHeader(); updateLiveClassAccess();
       showToast(approve ? 'Teacher verified' : 'Request declined', approve ? `${request.name} is now a verified Learn.lit teacher.` : `${request.name} remains a student.`);
     }
 
@@ -4136,6 +4174,7 @@
     }
 
     async function toggleCameraStream() {
+      if (!requireLiveClassAccess()) return;
       if (o1oCamActive) {
         stopCameraStream(true);
       } else {
@@ -4194,6 +4233,7 @@
     }
 
     function toggleOneOnOneTimer() {
+      if (!requireLiveClassAccess()) return;
       const btn = document.getElementById('o1o-timer-toggle-btn');
       if (o1oTimerRunning) {
         o1oTimerRunning = false;
@@ -4255,6 +4295,7 @@
     }
 
     function expandOneOnOneModal() {
+      if (!requireLiveClassAccess()) return;
       if (o1oRoomExpanded) return;
       const ws = document.getElementById('o1o-room-workspace');
       const body = document.getElementById('o1o-modal-body');
@@ -4289,6 +4330,7 @@
     }
 
     function saveOneOnOneBooking(e) {
+      if (!requireLiveClassAccess()) return;
       e.preventDefault();
       const d = collectOneOnOnePayload();
       studentRequests.unshift({
@@ -4306,6 +4348,7 @@
     }
 
     function sendOneOnOneWhatsApp() {
+      if (!requireLiveClassAccess()) return;
       const d = collectOneOnOnePayload();
       const phone = (siteSettings.contactPhone || '+254701657748').replace(/[^\d]/g, '');
       const text = `Hello ${siteSettings.ownerName}, I would like to book a Learn.lit (${siteSettings.slogan}) 1-on-1 Live Video Class:\n• Pillar: ${d.pillarLabel}\n• Duration: ${d.duration} min (${d.feeLabel})\n• Slot: ${d.slot || 'Next open slot'}\n• Name: ${d.learnerName || 'Learner'}\n• Contact: ${d.learnerContact || ''}\n• Payment: ${siteSettings.paymentMethod}\n• Topic: ${d.topicNotes || 'English & Kiswahili tutoring'}`;
@@ -4313,6 +4356,7 @@
     }
 
     function sendOneOnOneEmail() {
+      if (!requireLiveClassAccess()) return;
       const d = collectOneOnOnePayload();
       const subject = `Learn.lit 1-on-1 Live Video Class — ${d.pillarLabel}`;
       const body = `Hello ${siteSettings.ownerName},\n\nPillar: ${d.pillarLabel}\nDuration: ${d.duration} min (${d.feeLabel})\nPreferred Slot: ${d.slot}\nName: ${d.learnerName}\nContact: ${d.learnerContact}\nPayment Method: ${siteSettings.paymentMethod}\nTopic: ${d.topicNotes}`;
@@ -4341,6 +4385,34 @@
     // =========================================================================
     // 15. BALANCED WEEKLY ROUTINE TIMETABLE
     // =========================================================================
+    const SCHOOL_DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+    const SCHOOL_TIMES=['8:20–9:00','9:00–9:40','9:50–10:30','10:30–11:10','11:40–12:20','12:20–1:00','2:00–2:40','2:40–3:20'];
+    const JUNIOR_WEEK=[
+      ['English','Mathematics','Kiswahili','Integrated Science','English','Social Studies','Creative Arts & Sports','Religious Education'],
+      ['Mathematics','Integrated Science','English','Agriculture','Kiswahili','Pre-Technical Studies','Social Studies','Creative Arts & Sports'],
+      ['Kiswahili','English','Mathematics','Religious Education','Integrated Science','Agriculture','Pre-Technical Studies','Creative Arts & Sports'],
+      ['Integrated Science','Mathematics','Social Studies','Creative Arts & Sports','Religious Education','Pre-Technical Studies','Agriculture','Kiswahili'],
+      ['Creative Arts & Sports','English','Mathematics','Integrated Science','Social Studies','Religious Education','Agriculture','Pre-Technical Studies']
+    ];
+    const SENIOR_WEEK=[
+      ['Community Service Learning','Pastoral / Religious Instruction','ICT Skills','Core Mathematics / Essential Mathematics','Pathway Option 3','Physical Education','Kiswahili','English'],
+      ['Physical Education','Pathway Option 1','Community Service Learning','Pathway Option 1','Learner Personal / Group Study','Pathway Option 2','Community Service Learning','Pathway Option 3'],
+      ['Physical Education','Kiswahili','Core Mathematics / Essential Mathematics','Kiswahili','Pathway Option 3','Pathway Option 1','English','Kiswahili'],
+      ['Kiswahili','Pathway Option 3','English','Pathway Option 2','English','Pathway Option 2','Pathway Option 3','Pathway Option 2'],
+      ['Pathway Option 2','Core Mathematics / Essential Mathematics','Pathway Option 2','Pathway Option 1','Core Mathematics / Essential Mathematics','English','Pathway Option 1','Core Mathematics / Essential Mathematics']
+    ];
+    function schoolTable(id,week){
+      const host=document.getElementById(id);if(!host)return;
+      const head='<thead><tr class="bg-forest-950 text-white"><th class="p-2">Day</th>'+SCHOOL_TIMES.map((t,i)=>'<th class="p-2 whitespace-nowrap">P'+(i+1)+'<br><span class="font-normal text-[10px]">'+t+'</span></th>').join('')+'</tr></thead>';
+      const body=week.map((day,i)=>'<tr class="border-b border-parchment-200"><th class="p-2 text-left bg-parchment-50">'+SCHOOL_DAYS[i]+'</th>'+day.map(x=>'<td class="p-2 min-w-[120px]">'+x+'</td>').join('')+'</tr>').join('');
+      host.innerHTML='<table class="w-full text-[11px] border-collapse">'+head+'<tbody>'+body+'</tbody></table>';
+    }
+    function renderSchoolTimetables(){
+      schoolTable('junior-school-timetable',JUNIOR_WEEK);schoolTable('senior-school-timetable',SENIOR_WEEK);
+      document.getElementById('junior-timetable-tab')?.addEventListener('click',()=>{document.getElementById('junior-timetable-panel')?.classList.remove('hidden');document.getElementById('senior-timetable-panel')?.classList.add('hidden');});
+      document.getElementById('senior-timetable-tab')?.addEventListener('click',()=>{document.getElementById('senior-timetable-panel')?.classList.remove('hidden');document.getElementById('junior-timetable-panel')?.classList.add('hidden');});
+    }
+
     function renderTimetable() {
       const wrap = document.getElementById('public-timetable-wrap');
       if (!wrap) return;
