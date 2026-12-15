@@ -2,7 +2,9 @@
   "name": "learnlit",
   "private": true,
   "type": "module",
-  "scripts": {},
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
   "dependencies": {
     "@netlify/identity": "^1.0.0",
     "@netlify/functions": "^5.2.0"
