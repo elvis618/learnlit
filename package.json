@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "build": "mkdir -p dist && cp index.html dist/index.html"
   },
   "dependencies": {
     "@netlify/identity": "^1.0.0",
