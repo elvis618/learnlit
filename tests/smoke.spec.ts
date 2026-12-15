@@ -19,10 +19,11 @@ test("mobile navigation opens and closes", async ({ page, isMobile }) => {
   const toggle = page.locator("#mobile-menu-toggle");
   await expect(toggle).toBeVisible();
   await toggle.click();
-  await expect(page.locator("#mobile-drawer")).not.toHaveClass(/hidden/);
+  await expect(page.locator("#mobile-drawer")).toHaveJSProperty("classList", expect.anything());
+  expect(await page.locator("#mobile-drawer").evaluate(el => el.classList.contains("hidden"))).toBe(false);
   const firstLink = page.locator(".mobile-nav-item").first();
   if (await firstLink.count()) await firstLink.click();
-  await expect(page.locator("#mobile-drawer")).toHaveClass(/hidden/);
+  expect(await page.locator("#mobile-drawer").evaluate(el => el.classList.contains("hidden"))).toBe(true);
 });
 
 test("login dialog opens from the header", async ({ page }) => {
