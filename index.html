@@ -1563,7 +1563,7 @@
         <button type="button" data-close-modal="auth-modal" class="w-8 h-8 rounded-lg bg-parchment-100 text-forest-950 font-bold">&times;</button>
       </div>
       <div id="auth-current-status" class="hidden p-3 rounded-xl bg-parchment-100 text-xs text-forest-950"></div>
-      <div class="p-3 rounded-xl border border-amberlit-300 bg-amberlit-50 text-xs text-ink-800">Account and teacher-approval records are currently stored in this browser only. This preview is not yet secure for real passwords or cross-device teacher verification. A server-side authentication service and database must be connected before public launch.</div>
+      <div class="p-3 rounded-xl border border-amberlit-300 bg-amberlit-50 text-xs text-ink-800">Sign-in uses Netlify Identity when enabled. Teacher applicants are assigned Guest Mode by the server until the site administrator approves them. The site administrator must set the LEARNLIT_ADMIN_EMAIL environment variable in Netlify. If Identity is not enabled yet, sign-in remains unavailable.</div>
       <div id="auth-mode-tabs" class="flex gap-2">
         <button type="button" id="auth-login-mode" class="flex-1 px-3 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold">Log in</button>
         <button type="button" id="auth-register-mode" class="flex-1 px-3 py-2 rounded-xl bg-parchment-200 text-forest-950 text-xs font-bold">Create account</button>
@@ -3062,7 +3062,7 @@
         const year = document.getElementById('auth-year');
         if (graduate && year) year.value = 'Not applicable (graduate)';
       });
-      document.getElementById('auth-form')?.addEventListener('submit', handleAccountSubmit);
+      // Account registration and login are handled by Netlify Identity in the module script.
     }
 
     function getCurrentLearnLitAccount() {
@@ -3086,6 +3086,30 @@
       const m=document.getElementById('live-class-gate-message');
       if(m)m.textContent=!a?'Live classes are available to signed-in learners and administrator-verified teachers only. Visitors must log in first.':a.role==='guest'?'Your teacher application is awaiting administrator verification. You are in Guest Mode and cannot enter live classes yet.':a.role==='teacher'?'Welcome, verified teacher. Your live classroom access is enabled.':'Welcome, learner. Your live classroom access is enabled.';
     }
+
+    window.addEventListener('learnlit-identity-auth', event => {
+      const detail = event.detail || {};
+      const user = detail.user || null;
+      currentAccountEmail = user?.email || '';
+      if (user) {
+        const role = detail.role || 'guest';
+        const name = user.userMetadata?.full_name || user.name || user.email || 'Learner';
+        learnerAccounts = [{ id: user.id, name, email: user.email, role }];
+        sessionStorage.setItem('learnlit_active_account', user.email || '');
+      } else {
+        learnerAccounts = [];
+        sessionStorage.removeItem('learnlit_active_account');
+      }
+      if (detail.isAdmin) unlockOwnerFlag();
+      else {
+        isOwnerUnlocked = false;
+        localStorage.removeItem(OWNER_UNLOCK_KEY);
+        sessionStorage.removeItem(OWNER_UNLOCK_KEY);
+        updateOwnerButtonVisibility();
+      }
+      updateAuthHeader();
+      updateLiveClassAccess();
+    });
 
     function setAuthMode(mode) {
       authMode = mode;
@@ -3178,7 +3202,44 @@
       } else if (teacherTools) teacherTools.classList.add('hidden');
     }
 
+    async function renderIdentityTeacherQueue() {
+      const host = document.getElementById('admin-teacher-requests-list');
+      if (!host) return;
+      host.innerHTML = '<p class="text-xs text-ink-800/65 p-4 bg-parchment-50 rounded-xl">Loading teacher applications…</p>';
+      try {
+        const response = await fetch('/api/teacher-requests', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'Unable to load teacher applications.');
+        const requests = payload.requests || [];
+        if (!requests.length) {
+          host.innerHTML = '<p class="text-xs text-ink-800/65 p-4 bg-parchment-50 rounded-xl">There are no pending teacher verification requests.</p>';
+          return;
+        }
+        host.innerHTML = requests.map(r => {
+          const a = r.application || {};
+          return '<div class="p-4 rounded-2xl border border-parchment-200 bg-parchment-50 space-y-2"><div class="font-bold text-sm text-forest-950">'+escapeHtml(r.name)+'</div><div class="text-xs text-ink-800/80">'+escapeHtml(r.email)+'</div><div class="text-xs text-ink-800/80">Status: '+escapeHtml(a.qualification || '')+'</div><div class="text-xs text-ink-800/80">Course: '+escapeHtml(a.course || '')+'</div><div class="text-xs text-ink-800/80">Institution: '+escapeHtml(a.institution || '')+'</div><div class="text-xs text-ink-800/80">Year: '+escapeHtml(a.year || 'Not applicable')+'</div><div class="flex gap-2 pt-1"><button type="button" data-identity-teacher-decision="approve" data-identity-user="'+escapeAttr(r.userId)+'" class="px-4 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold">Approve teacher</button><button type="button" data-identity-teacher-decision="reject" data-identity-user="'+escapeAttr(r.userId)+'" class="px-4 py-2 rounded-xl bg-parchment-200 text-forest-950 text-xs font-bold">Reject</button></div></div>';
+        }).join('');
+        host.querySelectorAll('[data-identity-teacher-decision]').forEach(button => button.addEventListener('click', () => decideIdentityTeacherRequest(button.dataset.identityUser, button.dataset.identityTeacherDecision)));
+      } catch (error) {
+        host.innerHTML = '<p class="text-xs text-red-700 p-4 bg-red-50 rounded-xl">'+escapeHtml(error.message || 'Teacher queue unavailable.')+'</p>';
+      }
+    }
+
+    async function decideIdentityTeacherRequest(userId, decision) {
+      if (!isOwnerUnlocked) { showToast('Admin access required', 'Only the site administrator can verify teachers.'); return; }
+      try {
+        const response = await fetch('/api/teacher-requests', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ userId, decision }) });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'Unable to update teacher status.');
+        showToast('Teacher review saved', payload.message);
+        renderIdentityTeacherQueue();
+      } catch (error) {
+        showToast('Teacher review failed', error.message || 'Please try again.');
+      }
+    }
+
     function renderTeacherVerificationRequests() {
+      if (window.learnlitIdentityEnabled && isOwnerUnlocked) { renderIdentityTeacherQueue(); return; }
       const host = document.getElementById('admin-teacher-requests-list');
       if (!host) return;
       const requests = teacherVerificationRequests.filter(r => r.status === 'pending');
@@ -5860,6 +5921,121 @@
     function escapeAttr(str) {
       return escapeHtml(str);
     }
+  </script>
+  <script type="module">
+    import { signup, login, logout, getUser, getSettings, handleAuthCallback, onAuthChange } from "https://esm.sh/@netlify/identity";
+
+    let identityUser = null;
+    let identitySettings = null;
+
+    function notify(message, title = "Learn.lit account") {
+      if (typeof window.showToast === "function") window.showToast(title, message);
+      else {
+        const status = document.getElementById("auth-current-status");
+        if (status) { status.textContent = message; status.classList.remove("hidden"); }
+      }
+    }
+
+    async function publishIdentityUser(user) {
+      identityUser = user || null;
+      if (!user) {
+        window.dispatchEvent(new CustomEvent("learnlit-identity-auth", { detail: { user: null, role: "guest", isAdmin: false } }));
+        return;
+      }
+      const roles = Array.isArray(user.roles) ? user.roles : (user.appMetadata?.roles || []);
+      const role = roles.includes("admin") || roles.includes("teacher") ? "teacher" : roles.includes("learner") ? "student" : "guest";
+      let isAdmin = roles.includes("admin");
+      if (!isAdmin) {
+        try {
+          const response = await fetch("/api/teacher-requests", { headers: { Accept: "application/json" }, cache: "no-store" });
+          isAdmin = response.ok;
+        } catch (_) {}
+      }
+      window.learnlitIdentityUser = user;
+      window.learnlitIdentityEnabled = true;
+      window.dispatchEvent(new CustomEvent("learnlit-identity-auth", { detail: { user, role, isAdmin } }));
+    }
+
+    async function startIdentity() {
+      try {
+        identitySettings = await getSettings();
+        window.learnlitIdentitySettings = identitySettings;
+        window.learnlitIdentityEnabled = true;
+        await handleAuthCallback();
+        const current = await getUser();
+        await publishIdentityUser(current);
+        onAuthChange((_event, user) => { publishIdentityUser(user); });
+      } catch (error) {
+        window.learnlitIdentityEnabled = false;
+        const status = document.getElementById("auth-current-status");
+        if (status) {
+          status.textContent = "Netlify Identity is not enabled or could not be reached. The site administrator must enable Identity in Netlify before anyone can create an account or log in.";
+          status.classList.remove("hidden");
+        }
+        window.dispatchEvent(new CustomEvent("learnlit-identity-auth", { detail: { user: null, role: "guest", isAdmin: false } }));
+      }
+    }
+
+    const authForm = document.getElementById("auth-form");
+    authForm?.addEventListener("submit", async event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const button = document.getElementById("auth-submit-btn");
+      const registering = !document.getElementById("auth-name-wrap")?.classList.contains("hidden");
+      const email = (document.getElementById("auth-email")?.value || "").trim().toLowerCase();
+      const password = document.getElementById("auth-password")?.value || "";
+      if (!window.learnlitIdentityEnabled) {
+        notify("Netlify Identity must be enabled before sign-in can be used.", "Sign-in unavailable");
+        return;
+      }
+      if (button) { button.disabled = true; button.textContent = "Please wait…"; }
+      try {
+        if (registering) {
+          const fullName = (document.getElementById("auth-name")?.value || "").trim();
+          const teacherRequested = Boolean(document.getElementById("auth-request-teacher")?.checked);
+          const data = { full_name: fullName };
+          if (teacherRequested) {
+            data.teacherApplication = {
+              status: "pending",
+              qualification: document.getElementById("auth-qualification")?.value || "",
+              course: document.getElementById("auth-course")?.value || "",
+              institution: (document.getElementById("auth-institution")?.value || "").trim(),
+              year: document.getElementById("auth-year")?.value || "Not applicable",
+              specificArea: (document.getElementById("auth-specific-area")?.value || "").trim()
+            };
+          }
+          await signup(email, password, data);
+          const current = await getUser();
+          if (current) {
+            await publishIdentityUser(current);
+            closeModal("auth-modal");
+            notify(teacherRequested ? "Your account is in Guest Mode until the administrator verifies your teacher application." : "Your learner account is ready.", "Account created");
+          } else {
+            notify("Check your email for the confirmation link. After confirming, return here and log in. Teacher applicants remain guests until approved.", "Confirm your email");
+          }
+        } else {
+          const user = await login(email, password);
+          await publishIdentityUser(user);
+          closeModal("auth-modal");
+          const roles = user.roles || user.appMetadata?.roles || [];
+          notify(roles.includes("guest") ? "Guest Mode: your teacher application is still awaiting administrator verification." : roles.includes("teacher") ? "Verified teacher access is enabled." : "You are signed in as a learner.", "Welcome");
+        }
+      } catch (error) {
+        notify(error.message || "Unable to complete sign-in.", "Account notice");
+      } finally {
+        if (button) { button.disabled = false; button.textContent = registering ? "Create account" : "Log in"; }
+      }
+    }, true);
+
+    document.getElementById("auth-header-btn")?.addEventListener("click", async event => {
+      if (!identityUser) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      try { await logout(); await publishIdentityUser(null); notify("You have been signed out.", "Logged out"); }
+      catch (error) { notify(error.message || "Sign out failed.", "Account notice"); }
+    }, true);
+
+    startIdentity();
   </script>
 </body>
 </html>
