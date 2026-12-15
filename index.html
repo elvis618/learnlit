@@ -4836,19 +4836,22 @@
     // verification rather than presenting unverified detail as official.
     const CBC_CATALOGUE = {
       junior: [
-        { area: 'Languages', subjects: ['English', 'Kiswahili'] },
-        { area: 'STEM & Applied Learning', subjects: ['Mathematics', 'Integrated Science', 'Agriculture', 'Pre-Technical Studies'] },
-        { area: 'Social Sciences', subjects: ['Social Studies'] },
-        { area: 'Religious Education', subjects: ['Christian Religious Education (CRE)', 'Islamic Religious Education (IRE)', 'Hindu Religious Education (HRE)'] },
-        { area: 'Creative Arts & Sports', subjects: ['Creative Arts and Sports'] },
-        { area: 'Optional Languages', subjects: ['Arabic', 'French', 'German', 'Indigenous Language', 'Mandarin'] }
+        { area: 'Languages', subjects: ['English', 'Kiswahili', 'Indigenous Language', 'Arabic', 'French', 'German', 'Mandarin Chinese'] },
+        { area: 'Mathematics', subjects: ['Mathematics'] },
+        { area: 'Integrated Science', subjects: ['Integrated Science'] },
+        { area: 'Social Studies', subjects: ['Social Studies'] },
+        { area: 'Agriculture', subjects: ['Agriculture'] },
+        { area: 'Pre-Technical Studies', subjects: ['Pre-Technical Studies'] },
+        { area: 'Creative Arts and Sports', subjects: ['Creative Arts and Sports'] },
+        { area: 'Religious Education', subjects: ['Christian Religious Education (CRE)', 'Islamic Religious Education (IRE)', 'Hindu Religious Education (HRE)'] }
       ],
       senior: [
-        { area: 'Core Subjects & Learning', subjects: ['English', 'Kiswahili', 'Core Mathematics', 'Essential Mathematics', 'Community Service Learning'] },
-        { area: 'STEM Pathway', subjects: ['Biology', 'Chemistry', 'Physics', 'General Science', 'Agriculture', 'Computer Studies', 'Information Communication Technology', 'Home Science', 'Aviation', 'Building Construction', 'Electricity', 'Marine & Fisheries Technology', 'Media Technology', 'Metalwork', 'Power Mechanics', 'Woodwork'] },
-        { area: 'Social Sciences Pathway', subjects: ['Business Studies', 'Geography', 'History & Citizenship', 'Literature in English', 'Fasihi ya Kiswahili', 'Indigenous Languages', 'Arabic', 'French', 'German', 'Mandarin Chinese'] },
-        { area: 'Arts & Sports Science Pathway', subjects: ['Fine Arts', 'Music and Dance', 'Physical Education', 'Sports and Recreation', 'Theatre and Film'] },
-        { area: 'Religious Education', subjects: ['Christian Religious Education', 'Islamic Religious Education', 'Hindu Religious Education'] }
+        { area: 'Languages and Literature', subjects: ['English', 'Literature in English', 'Indigenous Languages', 'Kiswahili', 'Fasihi ya Kiswahili', 'Arabic', 'French', 'German', 'Mandarin Chinese'] },
+        { area: 'Humanities and Business Studies', subjects: ['Christian Religious Education', 'Islamic Religious Education', 'Hindu Religious Education', 'Community Service Learning', 'Business Studies', 'History and Citizenship', 'Geography'] },
+        { area: 'Arts and Sports', subjects: ['Physical Education', 'Sports and Recreation', 'Music and Dance', 'Theatre and Film', 'Fine Arts'] },
+        { area: 'Applied Sciences', subjects: ['Agriculture', 'Computer Studies', 'Home Science', 'Information Communication Technology'] },
+        { area: 'Pure Sciences', subjects: ['Biology', 'Chemistry', 'Physics', 'General Science', 'Essential Mathematics', 'Core Mathematics'] },
+        { area: 'Technical Studies', subjects: ['Building and Construction', 'Metalwork', 'Woodwork', 'Aviation', 'Electricity', 'Power Mechanics', 'Media Technology', 'Marine and Fisheries Technology'] }
       ]
     };
 
@@ -4959,20 +4962,183 @@
     let cbcActiveArea = '';
     let cbcActiveSubject = '';
 
+    // Grade-specific content transcribed into original learner-friendly notes from
+    // KICD's reviewed Grade 7 curriculum designs (2024). This is not KICD-approved
+    // course material; use the official designs linked below for authoritative outcomes.
+    const CBC_GRADE_CONTENT = {
+      '7': {
+        'Integrated Science': {
+          summary: 'Integrated Science develops scientific inquiry and helps learners explain materials, living systems, energy and their environment. The Grade 7 design covers investigation, mixtures and substances, human body systems, electrical energy and magnetism.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/Integrated-Science-Grade-7-Design-Formatted-April-2024.pdf',
+          strands: [
+            { name: '1.0 Scientific Investigation', subs: [
+              { name: '1.1 Introduction to Integrated Science', notes: 'Science is the systematic study of the natural and physical world through observation, questioning, investigation and evidence. Scientific inquiry involves identifying a problem, asking a testable question, making a prediction, planning a fair investigation, collecting results and drawing a conclusion supported by evidence. Record observations clearly and communicate findings.' },
+              { name: '1.2 Laboratory Safety', notes: 'A laboratory is a place for carrying out practical investigations. Follow the teacher’s instructions, read labels, keep the work area tidy, use protective equipment when directed, handle glassware carefully and report spills or accidents immediately. Never taste chemicals or carry out unauthorised experiments. Safety protects people, equipment and the environment.' },
+              { name: '1.3 Laboratory Apparatus and Instruments', notes: 'Apparatus are tools used to carry out investigations. Examples include beakers and measuring cylinders for handling or measuring liquids, test tubes for small reactions, funnels for pouring or filtration, thermometers for temperature and balances for mass. Choose apparatus according to the task, use it correctly and record measurements with suitable units.' }
+            ]},
+            { name: '2.0 Mixtures, Elements and Compounds', subs: [
+              { name: '2.1 Mixtures', notes: 'A mixture contains two or more substances physically combined without forming a new substance. Mixtures may be uniform (homogeneous), such as salt solution, or non-uniform (heterogeneous), such as sand and water. Components can often be separated by physical methods such as filtration, sieving, decantation, evaporation or magnetic separation.' },
+              { name: '2.2 Acids, Bases and Indicators', notes: 'Acids and bases are groups of substances with different chemical properties. Indicators are materials that change colour to help identify whether a solution is acidic, basic or neutral. Litmus and other suitable indicators can be used under teacher supervision. Do not identify substances by tasting or touching them; use safe testing procedures.' }
+            ]},
+            { name: '3.0 Living Things and Their Environment', subs: [
+              { name: '3.1 Human Reproductive System', notes: 'The human reproductive system consists of organs that enable reproduction. The male system produces and transports sperm, while the female system produces ova and provides conditions for fertilisation and development of a baby. Reproductive health includes hygiene, respect, responsible decision-making and seeking reliable guidance from trusted adults and qualified health professionals.' },
+              { name: '3.2 Human Excretory System', notes: 'Excretion is the removal of metabolic waste from the body. The urinary system includes the kidneys, ureters, urinary bladder and urethra. Kidneys filter blood, remove wastes and help regulate water and salt balance. The skin and lungs also remove certain wastes. Drinking safe water and maintaining hygiene support normal body function.' }
+            ]},
+            { name: '4.0 Force and Energy', subs: [
+              { name: '4.1 Electrical Energy', notes: 'Electrical energy is associated with the movement or presence of electric charges. In a simple circuit, a cell or battery provides energy, wires form a conducting path and a switch opens or closes the circuit. A complete circuit allows current to flow. Electricity is useful for lighting and appliances, but must be handled safely: avoid damaged wires, wet electrical equipment and exposed connections.' },
+              { name: '4.2 Magnetism', notes: 'A magnet produces a magnetic field and attracts magnetic materials such as iron and steel. Every magnet has north and south poles; like poles repel and unlike poles attract. Magnetic forces can act without direct contact. Magnets are used in compasses, speakers, electric devices and magnetic catches. Keep magnets away from sensitive electronic or medical equipment unless advised otherwise.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'Which apparatus is most suitable for measuring the volume of a liquid?', options: ['Measuring cylinder', 'Tripod stand', 'Test-tube holder', 'Thermometer'], answer: 0, why: 'A measuring cylinder is designed to measure liquid volume.' },
+            { type: 'mcq', q: 'Which method can separate insoluble sand from water?', options: ['Evaporation only', 'Filtration', 'Magnetism', 'Melting'], answer: 1, why: 'Filtration allows water to pass through a filter while sand is retained.' },
+            { type: 'short', q: 'State two laboratory safety rules and explain why one is important.', answer: 'Examples: follow instructions; wear directed protective equipment; do not taste chemicals; report accidents. These rules prevent injury and contamination.', marking: 'Award marks for two correct rules and a relevant safety explanation.' }
+          ]
+        },
+        'Agriculture': {
+          summary: 'Grade 7 Agriculture builds practical knowledge for conserving resources, producing food, maintaining hygiene and using simple production techniques. The learning connects sustainable practices with household and community needs.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/Agriculture-Grade7-Design-Formatted-April-2024.pdf',
+          strands: [
+            { name: '1.0 Conservation of Resources', subs: [
+              { name: '1.1 Controlling Soil Pollution', notes: 'Soil pollution occurs when harmful substances such as excess chemicals, oil, plastics or untreated waste contaminate soil. It can reduce soil fertility and harm plants, animals and people. Control it by disposing of waste correctly, reducing unnecessary chemical use, composting suitable organic waste and preventing spills.' },
+              { name: '1.2 Constructing Water Retention Structures', notes: 'Water-retention structures slow runoff and help water soak into the soil. Examples include terraces, contour barriers, infiltration pits and small water-harvesting structures. Choose a method suited to the slope and soil, use locally available materials safely and maintain the structure to reduce erosion and conserve water.' },
+              { name: '1.3 Conserving Food Nutrients', notes: 'Food nutrients can be lost through poor storage, excessive peeling, prolonged exposure to air, too much water or overcooking. Wash produce before cutting, use clean utensils, cook for an appropriate time and store food safely. A balanced diet needs a variety of foods because no single food supplies every nutrient in the required amounts.' },
+              { name: '1.4 Growing Trees', notes: 'Trees provide shade, habitat, fuel, fruits, timber and protection against soil erosion. Successful tree growing involves selecting a suitable species, preparing a healthy seedling or planting site, watering during establishment, protecting young trees and caring for them as they grow. Indigenous and locally suitable species can support biodiversity.' }
+            ]},
+            { name: '2.0 Food Production Processes', subs: [
+              { name: '2.1 Crop Establishment', notes: 'Crop establishment is the process of starting a crop in a field, garden or container. It includes selecting suitable seed or planting material, preparing the site, choosing the correct planting method, spacing plants appropriately and providing water. Good establishment gives crops a strong start and can improve later growth.' },
+              { name: '2.2 Selected Crop Management Practices', notes: 'Crop management practices help plants grow well after planting. They may include watering, mulching, weeding, thinning, gap filling, adding suitable manure or fertiliser and monitoring pests and diseases. Choose practices according to the crop, soil, weather and available resources.' },
+              { name: '2.3 Preparing Animal Products', notes: 'Animal products such as milk, eggs and meat require hygienic handling. Use clean equipment, keep products protected from dirt and pests, observe appropriate storage conditions and prevent cross-contamination. Proper handling helps maintain quality and reduces food-borne illness.' },
+              { name: '2.4 Cooking Food', notes: 'Cooking uses heat to make food safer, more palatable and easier to digest. Methods include boiling, steaming, baking, roasting and frying. Select a suitable method, use clean water and utensils, avoid burns and ensure food is properly cooked. Cooking methods affect texture, flavour and nutrient retention.' }
+            ]},
+            { name: '3.0 Hygiene Practices', subs: [
+              { name: '3.1 Hygiene in Rearing Animals', notes: 'Animal hygiene includes clean housing, adequate ventilation, clean feeding and watering equipment, proper waste disposal and regular observation of animal health. Good hygiene reduces the spread of disease and supports animal welfare. Seek guidance when an animal appears sick and follow recommended veterinary advice.' },
+              { name: '3.2 Laundry: Loose Coloured Items', notes: 'Loose coloured garments should be sorted and checked for colourfastness before washing. Follow care labels, use suitable detergent, avoid mixing colours that may run and rinse thoroughly. Dry garments appropriately to protect colour and fabric. Clean laundry practices help clothes last longer.' }
+            ]},
+            { name: '4.0 Production Techniques', subs: [
+              { name: '4.1 Knitting Skills', notes: 'Knitting is a method of making fabric by interlocking loops of yarn using knitting needles or suitable tools. Begin with safe handling of materials, making a simple slip knot and practising even stitches. Consistent tension produces a neater fabric. Knitted items can be used or made into useful products.' },
+              { name: '4.2 Constructing a Framed Suspended Garden', notes: 'A framed suspended garden uses a raised or supported growing space where ground space is limited. Plan a stable frame, select safe materials, provide suitable growing containers or bags, ensure drainage and use an appropriate growing medium. Place it where plants receive suitable light and can be watered easily.' },
+              { name: '4.3 Adding Value to Crop Produce', notes: 'Value addition means processing, packaging or presenting farm produce to increase usefulness, quality or market appeal. Examples include drying fruits, making flour, sorting and grading produce or packaging vegetables hygienically. Consider cleanliness, safe processing, storage, costs and customer needs.' },
+              { name: '4.4 Making Homemade Soap', notes: 'Soap is a cleaning product used to remove grease and dirt. Soap-making involves a chemical process and some ingredients can be hazardous. Study the science and safety requirements with a qualified teacher, use only approved materials and protective measures, and never attempt chemical preparation without direct adult supervision.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'Which practice helps reduce soil erosion on sloping land?', options: ['Removing all vegetation', 'Constructing contour barriers', 'Dumping plastic waste', 'Leaving soil bare'], answer: 1, why: 'Contour barriers slow runoff and help soil remain in place.' },
+            { type: 'mcq', q: 'Which action helps conserve nutrients when preparing vegetables?', options: ['Overcooking for a long time', 'Peeling away all edible parts', 'Cooking for an appropriate time', 'Leaving cut vegetables exposed for hours'], answer: 2, why: 'Appropriate cooking helps reduce unnecessary nutrient losses.' },
+            { type: 'short', q: 'Give two ways a learner can maintain hygiene when handling animal products.', answer: 'Use clean hands and equipment; protect products from dirt and pests; store them safely; prevent cross-contamination.', marking: 'Award marks for any two relevant hygiene practices.' }
+          ]
+        },
+        'Pre-Technical Studies': {
+          summary: 'Pre-Technical Studies introduces design, communication, materials, tools, production and entrepreneurship. Learners develop practical problem-solving and safe working habits.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/Pre-Technical-Studies-Grade-7-Formatted-April-2024.pdf',
+          strands: [
+            { name: '1.0 Foundations of Pre-Technical Studies', subs: [
+              { name: '1.1 Introduction to Pre-Technical Studies', notes: 'Pre-Technical Studies introduces practical knowledge and skills used to design, make, maintain and improve products. It links creativity, problem-solving, safe tool use, communication and entrepreneurship to everyday needs and possible careers.' },
+              { name: '1.2 Safety in the Immediate Environment', notes: 'A safe working environment is organised, clean and free from avoidable hazards. Identify risks, keep walkways clear, use tools only for their intended purpose, follow instructions and report unsafe conditions. Safety signs communicate warnings, prohibitions, mandatory actions and emergency information.' },
+              { name: '1.3 Computer Concepts', notes: 'A computer is an electronic device that accepts data, processes it, stores information and produces output. Basic concepts include hardware, software, input, processing, storage and output. Computers support communication, learning, design and record keeping; use them responsibly and protect personal information.' }
+            ]},
+            { name: '2.0 Communication in Pre-Technical Studies', subs: [
+              { name: '2.1 Introduction to Drawing', notes: 'Technical drawing communicates ideas about the shape, size and construction of an object. Clear drawings use suitable lines, labels and dimensions. Drawing helps designers explain an idea before making a product and reduces misunderstanding during production.' },
+              { name: '2.2 Free-hand Sketching', notes: 'A free-hand sketch is a quick drawing made without drawing instruments. It helps capture an idea, show the main shape and communicate design features. Begin with light construction lines, observe proportions, add important details and label parts where necessary.' },
+              { name: '2.3 ICT Tools in Communication', notes: 'ICT tools include computers, tablets, phones, projectors and communication applications. They can support research, drawing, presentations and collaboration. Choose an appropriate tool, communicate respectfully, check information before sharing and observe privacy and copyright.' }
+            ]},
+            { name: '3.0 Materials for Production', subs: [
+              { name: '3.1 Introduction to Materials', notes: 'Materials are substances used to make products. They can be grouped by properties such as strength, flexibility, hardness, durability, weight and resistance to water or heat. Select materials according to the purpose of the product, availability, cost and environmental impact.' },
+              { name: '3.2 Metallic Materials', notes: 'Metallic materials include iron, steel, aluminium and copper. Many metals conduct heat and electricity and can be shaped for different uses. Their properties differ: some are strong, some are light, and some resist corrosion better than others. Use appropriate handling and safety procedures.' },
+              { name: '3.3 Non-Metallic Materials', notes: 'Non-metallic materials include wood, plastics, rubber, glass, ceramics, textiles and paper. They have different properties and uses. For example, rubber is flexible, glass is transparent but can break, and wood is useful for furniture and construction. Consider safe use and disposal.' }
+            ]},
+            { name: '4.0 Tools and Production', subs: [
+              { name: '4.1 Measuring and Marking Out Tools', notes: 'Measuring tools determine dimensions while marking-out tools transfer measurements or guide cutting and shaping. Examples include rulers, tape measures, try squares and pencils. Select the right tool, read scales accurately, mark clearly and store tools safely after use.' },
+              { name: '4.2 Computer Hardware', notes: 'Computer hardware refers to the physical components of a computer. Input devices include a keyboard and mouse; output devices include a monitor and printer; storage devices retain data; and the processor carries out instructions. Hardware works with software to perform tasks.' }
+            ]},
+            { name: '5.0 Entrepreneurship', subs: [
+              { name: '5.1 Introduction to Entrepreneurship', notes: 'Entrepreneurship involves identifying a need or opportunity and organising resources to provide a product or service. Entrepreneurs use creativity, planning, communication and problem-solving. They consider customers, costs, quality, competition and responsible business practices.' },
+              { name: '5.2 Production Unit', notes: 'A production unit is an organised place or arrangement where goods or services are produced. It requires inputs such as materials, labour, tools, time and money. Good production planning considers quality, safety, efficient use of resources and reduction of waste.' },
+              { name: '5.3 Financial Goals', notes: 'Financial goals are planned targets for saving, spending or earning money. A simple budget lists expected income and expenses. Setting realistic goals, comparing prices, keeping records and saving regularly can help a person or small enterprise use money responsibly.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'Which device is an input device?', options: ['Monitor', 'Printer', 'Keyboard', 'Speaker'], answer: 2, why: 'A keyboard is used to enter data into a computer.' },
+            { type: 'mcq', q: 'Which drawing is commonly used to communicate an early design idea?', options: ['Free-hand sketch', 'Weather chart', 'Receipt', 'Timetable'], answer: 0, why: 'A free-hand sketch quickly communicates the main features of a design.' },
+            { type: 'short', q: 'State two factors to consider when selecting a material for making a product.', answer: 'Purpose and required properties; strength; durability; cost; availability; safety; environmental impact.', marking: 'Award marks for any two relevant factors.' }
+          ]
+        },
+        'Social Studies': {
+          summary: 'Social Studies helps learners understand themselves, relationships, communities, history and the physical environment. It develops citizenship, peaceful coexistence and responsible participation in community life.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/Social-Studies-Grade-7-Formatted-April-2024.pdf',
+          strands: [
+            { name: '1.0 Social Studies Personal Development', subs: [
+              { name: '1.1 Self-Exploration', notes: 'Self-exploration means identifying personal interests, strengths, values, abilities and areas for growth. It helps learners set goals, make informed choices and appreciate that people have different talents. Reflection and constructive feedback support personal development.' },
+              { name: '1.2 Social Entrepreneurial Opportunities', notes: 'Social entrepreneurship uses ideas and organised action to address community needs while creating sustainable value. Learners can identify local challenges, consult community members, suggest practical solutions and consider resources, teamwork and the benefits to society.' }
+            ]},
+            { name: '2.0 People and Relationships', subs: [
+              { name: '2.1 Human Origin', notes: 'The study of human origin uses evidence from fossils, archaeology and other scientific research to understand human development over long periods. Evidence is interpreted carefully and helps explain changes in human life, adaptation and migration.' },
+              { name: '2.2 Early Civilisation', notes: 'Early civilisations developed organised communities with systems of leadership, specialised work, trade, technology and culture. Rivers and fertile land supported many early settlements. Studying them helps explain how human societies organised resources and exchanged ideas.' },
+              { name: '2.3 Slavery and Servitude', notes: 'Slavery and servitude involved systems in which people were deprived of freedom and compelled to work or serve others. These systems harmed individuals, families and communities. Studying them encourages respect for human dignity, equality and the rejection of exploitation.' },
+              { name: '2.4 Developments in Medium of Trade', notes: 'Trade has used different means over time, including barter, commodity money, coins, paper money and electronic payments. Changes in transport, communication and technology have influenced how people exchange goods and services.' },
+              { name: '2.5 Diversity and Interpersonal Relationships', notes: 'Diversity refers to differences among people, including language, culture, abilities, beliefs and experiences. Positive relationships are built through respect, empathy, fairness, listening and cooperation. Diversity can enrich a community when people value one another.' },
+              { name: '2.6 Peaceful Coexistence', notes: 'Peaceful coexistence means living and working together despite differences. It involves dialogue, tolerance, respect for rights, fair rules, negotiation and non-violent conflict resolution. Learners can promote peace by listening, avoiding discrimination and solving disagreements constructively.' }
+            ]},
+            { name: '3.0 Community Service-Learning', subs: [
+              { name: '3.1 Community Service-Learning Project', notes: 'Community Service-Learning combines classroom learning with useful action in the community. Learners identify a real need, plan a project with guidance, share responsibilities, carry out agreed activities and reflect on the results. Projects should be safe, inclusive and respectful of community members.' }
+            ]},
+            { name: '4.0 Natural and Historic Built Environments', subs: [
+              { name: '4.1 Historical Information', notes: 'Historical information comes from sources such as oral accounts, written records, photographs, artefacts, buildings and maps. Primary sources come from the period being studied, while secondary sources interpret or discuss it later. Compare sources and consider their reliability.' },
+              { name: '4.2 Historical Development of Agriculture', notes: 'Agriculture changed as people developed ways to cultivate crops, keep livestock, irrigate land, store food and use improved tools. These developments influenced settlement, trade, population and ways of life. Farming practices also respond to climate and available resources.' },
+              { name: '4.3 Maps and Map Work', notes: 'A map is a scaled representation of all or part of the Earth’s surface. Important map elements include a title, key, scale, direction and symbols. Grid references and compass directions help locate places. Always read the key and scale before interpreting map information.' },
+              { name: '4.4 Earth and the Solar System', notes: 'Earth is one of the planets orbiting the Sun. The solar system includes the Sun, planets and other objects held by gravity. Earth rotates on its axis, producing day and night, and revolves around the Sun. The Moon is Earth’s natural satellite.' },
+              { name: '4.5 Weather', notes: 'Weather is the condition of the atmosphere at a particular place and time. Elements include temperature, rainfall, wind, humidity, cloud cover and air pressure. Instruments such as thermometers, rain gauges and wind vanes help measure weather conditions.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'Which of the following is a primary historical source?', options: ['A diary written during the event', 'A modern textbook summary', 'A recent classroom poster', 'A fictional story'], answer: 0, why: 'A diary from the period is a first-hand source.' },
+            { type: 'mcq', q: 'Which map element explains the meaning of symbols?', options: ['Scale', 'Key', 'Title', 'Border'], answer: 1, why: 'The map key or legend explains symbols used on the map.' },
+            { type: 'short', q: 'Give two ways learners can promote peaceful coexistence in school.', answer: 'Respect differences; listen to others; resolve disagreements through dialogue; avoid discrimination; cooperate and follow fair rules.', marking: 'Award marks for any two relevant actions.' }
+          ]
+        },
+        'Creative Arts and Sports': {
+          summary: 'Creative Arts and Sports develops creativity, expression, physical coordination, teamwork and appreciation of artistic and sporting activities.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/FG7-Creative-Arts-Sports-26-6-2024.pdf',
+          strands: [
+            { name: '1.0 Foundations of Creative Arts and Sports', subs: [
+              { name: '1.1 Introduction to Creative Arts and Sports', notes: 'Creative Arts and Sports brings together visual arts, music and dance, drama and film, and sports. These areas allow people to communicate ideas, express feelings, preserve culture, entertain, build fitness and work together.' },
+              { name: '1.2 Components of Creative Arts and Sports', notes: 'Creative and sporting activities involve different components such as materials, tools, techniques, performers or participants, presentation, audience and rules. Understanding these components helps learners plan, create, perform, participate and give respectful feedback.' }
+            ]},
+            { name: '2.0 Creating and Performing in Creative Arts and Sports', subs: [
+              { name: '2.1 Drawing and Painting', notes: 'Drawing uses lines, shapes, texture and tone to represent ideas or objects. Painting adds colour using suitable media and tools. Learners can observe their surroundings, plan a composition, select materials and use artistic elements to communicate a message.' },
+              { name: '2.2 Rhythm', notes: 'Rhythm is the organised pattern of sounds and silences in music or movement. It can be created through clapping, body percussion, instruments and dance steps. A steady beat helps performers coordinate and maintain timing.' },
+              { name: '2.3 Javelin and Sculpture', notes: 'Javelin is an athletics throwing event that develops coordination and controlled movement; it must be taught with strict supervision, safe space and approved school equipment. Sculpture is a three-dimensional art form made by shaping, modelling, assembling or carving suitable materials.' },
+              { name: '2.4 Melody', notes: 'Melody is a sequence of musical notes heard as a tune. It has pitch, direction and rhythm. Learners can identify, sing or play simple melodies and notice how repeated or changing notes create musical expression.' },
+              { name: '2.5 Handball', notes: 'Handball is a team sport in which players pass, move and throw a ball to score in the opposing goal while following rules. It develops teamwork, communication, coordination and fair play. Practice should use suitable space and safe, supervised activities.' },
+              { name: '2.6 Descant Recorder', notes: 'The descant recorder is a small wind instrument played by blowing gently into the mouthpiece and covering finger holes to change notes. Good playing involves posture, breath control, clear fingering and regular practice.' },
+              { name: '2.7 Storytelling and Animation', notes: 'Storytelling communicates events and ideas through characters, setting, plot and sequence. Animation creates the impression of movement by showing a series of images or frames. Both forms can communicate information, preserve culture and develop imagination.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'Which element is the organised pattern of sounds and silences in music?', options: ['Texture', 'Rhythm', 'Colour', 'Shape'], answer: 1, why: 'Rhythm organises beats, sounds and silences over time.' },
+            { type: 'mcq', q: 'Which of these is a three-dimensional art form?', options: ['Sculpture', 'A flat sketch', 'A written paragraph', 'A melody'], answer: 0, why: 'Sculpture has height, width and depth.' },
+            { type: 'short', q: 'Name two ways Creative Arts and Sports can benefit learners.', answer: 'They develop creativity, expression, fitness, coordination, teamwork, confidence and cultural appreciation.', marking: 'Award marks for any two benefits.' }
+          ]
+        }
+      }
+    };
+
     // Robust document-level delegation: remains active when the navigator
     // replaces its innerHTML and also handles clicks on nested text elements.
     document.addEventListener('click', (event) => {
       const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-      if (!target) return;
+      if (!target || typeof target.closest !== 'function') return;
       const levelTab = target.closest('[data-cbc-level]');
       if (levelTab) {
         event.preventDefault();
+        event.stopPropagation();
         setCBCLevel(levelTab.dataset.cbcLevel);
         return;
       }
       const areaButton = target.closest('[data-cbc-area]');
       if (areaButton) {
         event.preventDefault();
+        event.stopPropagation();
         cbcActiveArea = areaButton.dataset.cbcArea;
         cbcActiveSubject = '';
         renderCBCNavigator();
@@ -4981,6 +5147,7 @@
       const subjectButton = target.closest('[data-cbc-subject]');
       if (subjectButton) {
         event.preventDefault();
+        event.stopPropagation();
         cbcActiveSubject = subjectButton.dataset.cbcSubject;
         renderCBCSubjects();
         renderCBCContent();
@@ -4990,11 +5157,17 @@
     function initCBCNavigator() {
       const juniorTab = document.getElementById('cbc-junior-tab');
       const seniorTab = document.getElementById('cbc-senior-tab');
-      if (!juniorTab || juniorTab.dataset.bound) return;
-      juniorTab.dataset.bound = '1';
-      juniorTab.addEventListener('click', () => setCBCLevel('junior'));
-      seniorTab.addEventListener('click', () => setCBCLevel('senior'));
-      document.getElementById('cbc-grade-select')?.addEventListener('change', () => { cbcActiveSubject = ''; renderCBCSubjects(); });
+      if (!juniorTab || !seniorTab) return;
+      // School-level and area/subject clicks are handled once by the
+      // document-level capture listener above. Keep grade changes here.
+      const gradeSelect = document.getElementById('cbc-grade-select');
+      if (gradeSelect && !gradeSelect.dataset.bound) {
+        gradeSelect.dataset.bound = '1';
+        gradeSelect.addEventListener('change', () => {
+          if (cbcActiveSubject) renderCBCContent();
+          else renderCBCSubjects();
+        });
+      }
       renderCBCNavigator();
     }
 
@@ -5053,18 +5226,21 @@
       const panel = document.getElementById('cbc-content-panel');
       if (!panel || !cbcActiveSubject) return;
       const grade = document.getElementById('cbc-grade-select')?.value || (cbcActiveLevel === 'junior' ? '7' : '10');
-      const starter = CBC_SUBJECT_STARTERS[cbcActiveSubject];
+      const gradeData = CBC_GRADE_CONTENT[grade]?.[cbcActiveSubject];
+      const starter = gradeData || CBC_SUBJECT_STARTERS[cbcActiveSubject];
       const strandHtml = starter ? starter.strands.map((strand, i) => `
         <details class="rounded-xl border border-parchment-200 bg-parchment-50 p-3" ${i === 0 ? 'open' : ''}>
           <summary class="cursor-pointer font-bold text-sm text-forest-950">${i + 1}. ${escapeHtml(strand.name)}</summary>
           <div class="mt-3 space-y-3">
-            ${strand.subs.map((sub, j) => `
+            ${strand.subs.map((sub, j) => {
+              const subName = typeof sub === 'string' ? sub : sub.name;
+              const subNotes = typeof sub === 'string' ? '' : sub.notes;
+              return `
               <article class="rounded-xl bg-white border border-parchment-200 p-3">
-                <h5 class="font-bold text-xs text-forest-900">${i + 1}.${j + 1} ${escapeHtml(sub)}</h5>
-                <p class="text-xs text-ink-800/80 leading-relaxed mt-2"><strong>Revision focus:</strong> Define the important terms in this sub-strand, describe its main ideas or steps, and explain how they connect to ${escapeHtml(cbcActiveSubject)}.</p>
-                <p class="text-xs text-ink-800/80 leading-relaxed mt-2"><strong>How to study it:</strong> Write a short explanation in your own words, make a labelled example or diagram where appropriate, and connect the idea to a familiar home, school or community situation.</p>
-                <p class="text-xs text-ink-800/80 leading-relaxed mt-2"><strong>Check your understanding:</strong> What does this concept mean? Give one accurate example. Explain why it is useful or important.</p>
-              </article>`).join('')}
+                <h5 class="font-bold text-xs text-forest-900">${i + 1}.${j + 1} ${escapeHtml(subName)}</h5>
+                ${subNotes ? `<p class="text-xs text-ink-800/85 leading-relaxed mt-2">${escapeHtml(subNotes)}</p>` : `<p class="text-xs text-ink-800/80 leading-relaxed mt-2"><strong>Revision focus:</strong> Define the important terms in this sub-strand, describe its main ideas or steps, and explain how they connect to ${escapeHtml(cbcActiveSubject)}.</p><p class="text-xs text-ink-800/80 leading-relaxed mt-2"><strong>How to study it:</strong> Write a short explanation in your own words, make a labelled example or diagram where appropriate, and connect the idea to a familiar home, school or community situation.</p><p class="text-xs text-ink-800/80 leading-relaxed mt-2"><strong>Check your understanding:</strong> What does this concept mean? Give one accurate example. Explain why it is useful or important.</p>`}
+              </article>`;
+            }).join('')}
           </div>
         </details>`).join('') : `<div class="p-4 rounded-xl bg-parchment-50 border border-dashed border-parchment-300 text-xs text-ink-800/70">The grade-specific strands and sub-strands for <strong>${escapeHtml(cbcActiveSubject)}</strong> are awaiting verification against the official curriculum design.</div>`;
       const questions = starter ? starter.questions.map((item, i) => item.type === 'mcq' ? `
@@ -5090,13 +5266,13 @@
         </div>
         <section class="mt-5"><h4 class="font-serif text-xl font-bold text-forest-950">Subject overview</h4>
           <p class="text-sm text-ink-800/80 leading-relaxed mt-2">${escapeHtml(starter?.summary || 'This subject supports the knowledge, practical skills, values and competencies described in the CBC curriculum. Grade-specific notes will be added as the subject content is verified.')}</p></section>
-        <section class="mt-6"><h4 class="font-serif text-xl font-bold text-forest-950 mb-3">3. Topic map / Strands &amp; Sub-strands</h4><p class="text-[11px] text-ink-800/60 mb-2">Starter topic maps are revision guides. Confirm the exact strand and sub-strand wording in the official grade design.</p><div class="space-y-2">${strandHtml}</div></section>
+        <section class="mt-6"><h4 class="font-serif text-xl font-bold text-forest-950 mb-3">3. Strands, Sub-strands &amp; Notes</h4><p class="text-[11px] text-ink-800/60 mb-2">${gradeData ? 'Strand and sub-strand headings are based on the reviewed KICD Grade 7 curriculum design. The explanations are original learner-friendly revision notes.' : 'This is an introductory revision outline. Exact strand order and sub-strand wording should be checked against the official curriculum design for this grade.'}</p><div class="space-y-2">${strandHtml}</div></section>
         <section class="mt-6"><h4 class="font-serif text-xl font-bold text-forest-950 mb-2">4. Summary Notes &amp; Sub-strand Revision</h4>
           <div class="p-4 rounded-xl bg-amberlit-100/60 border border-amberlit-200 text-sm text-forest-950 leading-relaxed">${escapeHtml(starter ? starter.summary : 'A subject overview is provided. Detailed notes will be added after checking the official grade design.')}</div>
           <p class="text-xs text-ink-800/70 mt-3">Open each strand above to study its sub-strands. Each revision card gives a study focus and self-check prompts. These are learning guides, not a claim that the official grade-specific syllabus has been reproduced.</p></section>
         <section class="mt-6"><h4 class="font-serif text-xl font-bold text-forest-950 mb-2">5. Evaluation Questions</h4>
           <p class="text-xs text-ink-800/65 mb-3">Select an option for multiple-choice items or type a response for written questions.</p><div class="space-y-3">${questions}</div></section>
-        <section class="mt-6 p-4 rounded-xl border border-parchment-200 bg-white"><h4 class="font-bold text-sm text-forest-950">Official curriculum reference</h4><p class="text-xs text-ink-800/70 mt-1">Use KICD's curriculum library to confirm the exact grade-specific strands, sub-strands and learning outcomes.</p><div class="flex flex-wrap gap-3 mt-3 text-xs font-bold"><a class="text-forest-800 underline" href="https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/" target="_blank" rel="noopener">Junior School designs</a><a class="text-forest-800 underline" href="https://kicd.ac.ke/cbc-materials/curriculum-designs/senior-school-designs/" target="_blank" rel="noopener">Senior School designs</a></div></section>
+        <section class="mt-6 p-4 rounded-xl border border-parchment-200 bg-white"><h4 class="font-bold text-sm text-forest-950">Official curriculum reference</h4><p class="text-xs text-ink-800/70 mt-1">Use KICD's curriculum library to confirm the exact grade-specific learning outcomes and assessment guidance. Learn.lit notes are supplementary study aids, not KICD-approved course books.</p><div class="flex flex-wrap gap-3 mt-3 text-xs font-bold"><a class="text-forest-800 underline" href="${gradeData?.source || (cbcActiveLevel === 'junior' ? 'https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/' : 'https://kicd.ac.ke/cbc-materials/curriculum-designs/senior-school-designs/')}" target="_blank" rel="noopener">Open official KICD curriculum design</a><a class="text-forest-800 underline" href="https://kicd.ac.ke/cbc-materials/curriculum-designs/" target="_blank" rel="noopener">KICD curriculum library</a></div></section>
       `;
       if (starter) {
         starter.questions.forEach((item, i) => {
