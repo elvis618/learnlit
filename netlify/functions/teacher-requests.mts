@@ -1,4 +1,4 @@
-import { admin, getUser } from "@netlify/identity";
+import { admin, getUser, verifyRequestOrigin } from "@netlify/identity";
 import type { Config } from "@netlify/functions";
 
 function json(data: unknown, status = 200) {
@@ -39,6 +39,7 @@ export default async (req: Request) => {
     }
 
     if (req.method === "POST") {
+      verifyRequestOrigin(req);
       const body = await req.json() as { userId?: string; decision?: string };
       if (!body.userId || !["approve", "reject"].includes(body.decision || "")) {
         return json({ error: "A user ID and approve/reject decision are required." }, 400);
