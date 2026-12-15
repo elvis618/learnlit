@@ -387,6 +387,12 @@
           </button>
         </div>
 
+        <div id="cbc-pathway-selector" class="hidden rounded-2xl border border-parchment-200 bg-white p-4 space-y-3">
+          <div><h3 class="font-serif text-lg font-bold text-forest-950">Choose a Senior School pathway</h3>
+            <p class="text-xs text-ink-800/65 mt-1">Explore subjects by the three broad pathways. Actual subject combinations should be confirmed using the current KICD design and your school’s approved offer.</p></div>
+          <div id="cbc-pathway-list" class="grid sm:grid-cols-3 gap-2" role="group" aria-label="Senior School pathways"></div>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <label for="cbc-grade-select" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900 mb-1">Select grade</label>
@@ -4962,6 +4968,24 @@
     let cbcActiveLevel = 'junior';
     let cbcActiveArea = '';
     let cbcActiveSubject = '';
+    let cbcActivePathway = 'STEM';
+
+    // Senior School is presented through the three official broad pathways.
+    // These subject groupings are a navigation guide; final subject choices
+    // must still be checked against the current KICD design and school offer.
+    const CBC_SENIOR_PATHWAYS = {
+      'STEM': ['Agriculture', 'Computer Studies', 'Home Science', 'Information Communication Technology', 'Biology', 'Chemistry', 'Physics', 'General Science', 'Essential Mathematics', 'Core Mathematics', 'Building and Construction', 'Metalwork', 'Woodwork', 'Aviation', 'Electricity', 'Power Mechanics', 'Media Technology', 'Marine and Fisheries Technology'],
+      'Social Sciences': ['English', 'Literature in English', 'Indigenous Languages', 'Kiswahili', 'Fasihi ya Kiswahili', 'Arabic', 'French', 'German', 'Mandarin Chinese', 'Christian Religious Education', 'Islamic Religious Education', 'Hindu Religious Education', 'Community Service Learning', 'Business Studies', 'History and Citizenship', 'Geography'],
+      'Arts & Sports Science': ['Physical Education', 'Sports and Recreation', 'Music and Dance', 'Theatre and Film', 'Fine Arts']
+    };
+
+    function getCBCVisibleAreas() {
+      const areas = CBC_CATALOGUE[cbcActiveLevel] || [];
+      if (cbcActiveLevel !== 'senior') return areas;
+      const pathwaySubjects = CBC_SENIOR_PATHWAYS[cbcActivePathway] || [];
+      return areas.map(area => ({ ...area, subjects: area.subjects.filter(subject => pathwaySubjects.includes(subject)) }))
+        .filter(area => area.subjects.length > 0);
+    }
 
     // Grade-specific content transcribed into original learner-friendly notes from
     // KICD's reviewed Grade 7 curriculum designs (2024). This is not KICD-approved
@@ -5136,6 +5160,16 @@
         setCBCLevel(levelTab.dataset.cbcLevel);
         return;
       }
+      const pathwayButton = target.closest('[data-cbc-pathway]');
+      if (pathwayButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        cbcActivePathway = pathwayButton.dataset.cbcPathway;
+        cbcActiveArea = '';
+        cbcActiveSubject = '';
+        renderCBCNavigator();
+        return;
+      }
       const areaButton = target.closest('[data-cbc-area]');
       if (areaButton) {
         event.preventDefault();
@@ -5176,6 +5210,9 @@
       cbcActiveLevel = level;
       cbcActiveArea = '';
       cbcActiveSubject = '';
+      if (level === 'senior') cbcActivePathway = 'STEM';
+      const pathwaySelector = document.getElementById('cbc-pathway-selector');
+      if (pathwaySelector) pathwaySelector.classList.toggle('hidden', level !== 'senior');
       const select = document.getElementById('cbc-grade-select');
       if (select) {
         select.innerHTML = level === 'junior'
@@ -5197,7 +5234,12 @@
 
     function renderCBCNavigator() {      const areasBox = document.getElementById('cbc-areas-list');
       if (!areasBox) return;
-      const areas = CBC_CATALOGUE[cbcActiveLevel] || [];
+      const pathwayList = document.getElementById('cbc-pathway-list');
+      if (pathwayList && cbcActiveLevel === 'senior') {
+        pathwayList.innerHTML = Object.keys(CBC_SENIOR_PATHWAYS).map(pathway => `
+          <button type="button" data-cbc-pathway="${escapeAttr(pathway)}" aria-pressed="${cbcActivePathway === pathway}" class="rounded-xl border p-3 text-left text-xs font-extrabold transition ${cbcActivePathway === pathway ? 'bg-forest-900 text-white border-forest-900' : 'bg-parchment-50 text-forest-950 border-parchment-200 hover:border-forest-700'}">${escapeHtml(pathway)}<span class="block mt-1 text-[10px] font-medium opacity-75">${CBC_SENIOR_PATHWAYS[pathway].length} subject options listed</span></button>`).join('');
+      }
+      const areas = getCBCVisibleAreas();
       if (!cbcActiveArea || !areas.some(a => a.area === cbcActiveArea)) cbcActiveArea = areas[0]?.area || '';
       areasBox.innerHTML = areas.map((area, i) => `
         <button type="button" data-cbc-area="${escapeAttr(area.area)}" class="w-full text-left p-3 rounded-xl border text-xs font-bold transition ${cbcActiveArea === area.area ? 'bg-forest-900 text-white border-forest-900' : 'bg-parchment-50 text-forest-950 border-parchment-200 hover:border-forest-700'}">
@@ -5209,7 +5251,7 @@
 
     function renderCBCSubjects() {
       const box = document.getElementById('cbc-subjects-list');
-      const area = (CBC_CATALOGUE[cbcActiveLevel] || []).find(a => a.area === cbcActiveArea);
+      const area = getCBCVisibleAreas().find(a => a.area === cbcActiveArea);
       if (!box) return;
       if (!area) { box.innerHTML = '<p class="text-xs text-ink-800/60">Choose an area first.</p>'; return; }
       box.innerHTML = area.subjects.map(subject => `
@@ -5263,7 +5305,7 @@
           <div><span class="text-[10px] font-extrabold uppercase tracking-widest text-amberlit-600">${cbcActiveLevel === 'junior' ? 'Junior School' : 'Senior School'} · Grade ${escapeHtml(grade)}</span>
           <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-forest-950 mt-1">${escapeHtml(cbcActiveSubject)}</h3>
           <p class="text-xs text-ink-800/65 mt-1">${escapeHtml(cbcActiveArea)}</p></div>
-          <span class="px-3 py-1 rounded-full bg-forest-50 border border-forest-100 text-[10px] font-extrabold text-forest-900">CBC learning content</span>
+          <span class="px-3 py-1 rounded-full bg-forest-50 border border-forest-100 text-[10px] font-extrabold text-forest-900">${gradeData ? 'Grade-specific content · source linked' : starter ? 'Supplementary outline · verify with KICD' : 'Content awaiting verification'}</span>
         </div>
         <section class="mt-5"><h4 class="font-serif text-xl font-bold text-forest-950">Subject overview</h4>
           <p class="text-sm text-ink-800/80 leading-relaxed mt-2">${escapeHtml(starter?.summary || 'This subject supports the knowledge, practical skills, values and competencies described in the CBC curriculum. Grade-specific notes will be added as the subject content is verified.')}</p></section>
