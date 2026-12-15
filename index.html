@@ -4959,6 +4959,34 @@
     let cbcActiveArea = '';
     let cbcActiveSubject = '';
 
+    // Robust document-level delegation: remains active when the navigator
+    // replaces its innerHTML and also handles clicks on nested text elements.
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+      if (!target) return;
+      const levelTab = target.closest('[data-cbc-level]');
+      if (levelTab) {
+        event.preventDefault();
+        setCBCLevel(levelTab.dataset.cbcLevel);
+        return;
+      }
+      const areaButton = target.closest('[data-cbc-area]');
+      if (areaButton) {
+        event.preventDefault();
+        cbcActiveArea = areaButton.dataset.cbcArea;
+        cbcActiveSubject = '';
+        renderCBCNavigator();
+        return;
+      }
+      const subjectButton = target.closest('[data-cbc-subject]');
+      if (subjectButton) {
+        event.preventDefault();
+        cbcActiveSubject = subjectButton.dataset.cbcSubject;
+        renderCBCSubjects();
+        renderCBCContent();
+      }
+    }, true);
+
     function initCBCNavigator() {
       const juniorTab = document.getElementById('cbc-junior-tab');
       const seniorTab = document.getElementById('cbc-senior-tab');
@@ -4966,26 +4994,6 @@
       juniorTab.dataset.bound = '1';
       juniorTab.addEventListener('click', () => setCBCLevel('junior'));
       seniorTab.addEventListener('click', () => setCBCLevel('senior'));
-      // One delegated listener survives every re-render of the area and subject lists.
-      const navigator = document.getElementById('cbc-pathways');
-      if (navigator && !navigator.dataset.clickBound) {
-        navigator.dataset.clickBound = '1';
-        navigator.addEventListener('click', (event) => {
-          const areaButton = event.target.closest('[data-cbc-area]');
-          if (areaButton && navigator.contains(areaButton)) {
-            cbcActiveArea = areaButton.dataset.cbcArea;
-            cbcActiveSubject = '';
-            renderCBCNavigator();
-            return;
-          }
-          const subjectButton = event.target.closest('[data-cbc-subject]');
-          if (subjectButton && navigator.contains(subjectButton)) {
-            cbcActiveSubject = subjectButton.dataset.cbcSubject;
-            renderCBCSubjects();
-            renderCBCContent();
-          }
-        });
-      }
       document.getElementById('cbc-grade-select')?.addEventListener('change', () => { cbcActiveSubject = ''; renderCBCSubjects(); });
       renderCBCNavigator();
     }
