@@ -1,0 +1,17 @@
+{
+  "name": "learnlit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@netlify/identity": "^1.0.0",
+    "@netlify/functions": "^5.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "http-server": "^14.1.1"
+  }
+}

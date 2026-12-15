@@ -1,0 +1,25 @@
+name: Cross-browser smoke tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feature/cbc-pathways-and-content-status]
+
+jobs:
+  browser-smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test --project=${{ matrix.browser }}
+        env:
+          CI: true

@@ -195,7 +195,7 @@
         <a href="#exercises-hub" class="px-2.5 py-2 rounded-xl hover:bg-parchment-200/70 transition">Revision Exercises</a>
         <a href="#learner-dashboard" class="px-2.5 py-2 rounded-xl hover:bg-parchment-200/70 transition">Learner Dashboard</a>
         <a href="#bilingual-lab" class="px-2.5 py-2 rounded-xl hover:bg-parchment-200/70 transition">Bilingual Lab &amp; Glossary</a>
-        <a href="#media-hub" class="px-2.5 py-2 rounded-xl hover:bg-parchment-200/70 transition">Audio &amp; Video</a>
+        <a href="#media-hub" class="px-2.5 py-2 rounded-xl hover:bg-parchment-200/70 transition">Audio &amp; Video</a><a href="#learning-library" class="px-2.5 py-2 rounded-xl hover:bg-parchment-200/70 transition">Resource Library</a>
         <a href="#one-on-one-video" class="px-2.5 py-2 rounded-xl hover:bg-parchment-200/70 transition">1-on-1 Live Video</a>
         <a href="#timetable" class="px-2.5 py-2 rounded-xl hover:bg-parchment-200/70 transition">Timetable</a>
         <a href="#pricing" class="px-2.5 py-2 rounded-xl hover:bg-parchment-200/70 transition">Membership</a>
@@ -236,7 +236,7 @@
         <a href="#exercises-hub" class="mobile-nav-item px-3.5 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-forest-950">Revision Exercises</a>
         <a href="#learner-dashboard" class="mobile-nav-item px-3.5 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-forest-950">Learner Dashboard</a>
         <a href="#bilingual-lab" class="mobile-nav-item px-3.5 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-forest-950">Bilingual Lab</a>
-        <a href="#media-hub" class="mobile-nav-item px-3.5 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-forest-950">Audio &amp; Video</a>
+        <a href="#media-hub" class="mobile-nav-item px-3.5 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-forest-950">Audio &amp; Video</a><a href="#learning-library" class="mobile-nav-item px-3.5 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-forest-950">Resource Library</a>
         <a href="#one-on-one-video" class="mobile-nav-item px-3.5 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-forest-950">1-on-1 Live Video</a>
         <a href="#timetable" class="mobile-nav-item px-3.5 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-forest-950">Weekly Timetable</a>
         <a href="#pricing" class="mobile-nav-item px-3.5 py-2.5 rounded-xl bg-parchment-100 hover:bg-parchment-200 text-forest-950">Membership</a>
@@ -385,6 +385,12 @@
             <span class="block font-serif text-2xl font-extrabold text-forest-950 mt-1">Senior School</span>
             <span class="block text-xs text-ink-800/70 mt-1">Pathways, subject combinations and deeper learning.</span>
           </button>
+        </div>
+
+        <div id="cbc-pathway-selector" class="hidden rounded-2xl border border-parchment-200 bg-white p-4 space-y-3">
+          <div><h3 class="font-serif text-lg font-bold text-forest-950">Choose a Senior School pathway</h3>
+            <p class="text-xs text-ink-800/65 mt-1">Explore subjects by the three broad pathways. Actual subject combinations should be confirmed using the current KICD design and your school’s approved offer.</p></div>
+          <div id="cbc-pathway-list" class="grid sm:grid-cols-3 gap-2" role="group" aria-label="Senior School pathways"></div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -838,7 +844,13 @@
           Collaborate live with <strong>Elvis Matika</strong> in a dual-participant Teacher + Student video classroom with Front/Back camera flip, layout switching, a shared bilingual passage whiteboard, countdown timer, live comments, and instant WhatsApp/Email booking.
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-7 items-start">
+                <div id="live-class-access-gate" class="rounded-3xl border border-amberlit-300 bg-white p-6 sm:p-8 shadow-card space-y-3">
+          <div class="flex items-center gap-3"><span class="text-3xl">🔒</span><div><p class="text-xs font-extrabold uppercase tracking-widest text-amberlit-600">Members-only classroom</p><h3 class="font-serif text-2xl font-extrabold text-forest-950">Log in to access live classes</h3></div></div>
+          <p id="live-class-gate-message" class="text-sm text-ink-800">Live classes are available to signed-in learners and administrator-verified teachers only.</p>
+          <div class="flex flex-wrap gap-2"><button type="button" id="live-class-login-btn" class="px-5 py-3 rounded-xl bg-forest-900 text-white text-sm font-bold">Log in / Register</button><span class="px-4 py-3 rounded-xl bg-parchment-100 text-xs text-forest-950">Unverified teacher applicants remain in Guest Mode. Learners under 18 should attend one-to-one sessions with parent/guardian awareness.</span></div>
+        </div>
+        <div id="live-class-protected-content" class="hidden">
+<div class="grid lg:grid-cols-12 gap-7 items-start">
           <!-- Session Booking Configurator -->
           <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-parchment-200 shadow-card space-y-4">
             <div class="flex items-center justify-between border-b border-parchment-100 pb-3">
@@ -1088,7 +1100,8 @@
           <div id="o1o-bookings-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
         </div>
       </div>
-    </section>
+            </div>
+</section>
 
     <!-- =================================================================== -->
     <!-- 9. BALANCED WEEKLY ROUTINE TIMETABLE (#timetable)                   -->
@@ -1097,8 +1110,8 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-amberlit-600">Monday – Saturday Study Rhythm &bull; Get it all here</span>
-            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-forest-950 mt-1">Balanced Weekly Routine Timetable</h2>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amberlit-600">Optional Online Revision Sessions &bull; Not the official school timetable</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-forest-950 mt-1">Supplementary Learn.lit Study Sessions</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <select id="timetable-day-filter" aria-label="Filter timetable by day" class="px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-parchment-300 text-xs font-bold text-forest-950">
@@ -1122,7 +1135,14 @@
           Follow a realistic Monday–Saturday schedule balancing <strong>English Language</strong>, <strong>Kiswahili Lugha</strong>, <strong>English Literature</strong>, <strong>Fasihi ya Kiswahili</strong>, <strong>Functional/Insha Writing Lab</strong>, and <strong>Saturday 1-on-1 Live Video Q&amp;A</strong>.
         </div>
 
-        <div id="public-timetable-wrap" class="bg-white rounded-3xl border border-parchment-200 shadow-card overflow-x-auto"></div>
+        <div class="rounded-3xl border border-parchment-200 bg-white p-5 sm:p-6 space-y-5">
+          <div><span class="text-xs font-extrabold uppercase tracking-widest text-amberlit-600">Kenya CBE weekly structure</span><h3 class="font-serif text-2xl font-extrabold text-forest-950">General School Timetables</h3><p class="text-xs text-ink-800/70 mt-1">Illustrative Monday–Friday timetables for Grades 7–9 and Grades 10–12. Senior pathway options are placeholders to be replaced by each learner’s approved subject combination.</p></div>
+          <div class="flex flex-wrap gap-2"><button type="button" id="junior-timetable-tab" class="px-4 py-2.5 rounded-xl bg-forest-900 text-white text-xs font-bold">Junior School · Grades 7–9</button><button type="button" id="senior-timetable-tab" class="px-4 py-2.5 rounded-xl bg-parchment-200 text-forest-950 text-xs font-bold">Senior School · Grades 10–12</button></div>
+          <div id="junior-timetable-panel" class="space-y-3"><h4 class="font-bold text-forest-950">Junior School weekly timetable</h4><p class="text-xs text-ink-800/70">40 lessons per week: 8 per day, 40 minutes each, plus one PPI period.</p><div id="junior-school-timetable" class="overflow-x-auto"></div></div>
+          <div id="senior-timetable-panel" class="hidden space-y-3"><h4 class="font-bold text-forest-950">Senior School weekly timetable</h4><p class="text-xs text-ink-800/70">40 lessons per week: 8 per day, 40 minutes each. Pathway options are selected from STEM, Social Sciences, or Arts &amp; Sports Science.</p><div id="senior-school-timetable" class="overflow-x-auto"></div></div>
+          <div class="grid sm:grid-cols-2 gap-3 text-xs"><div class="rounded-xl bg-parchment-50 p-3"><strong>Daily timing</strong><p class="mt-1">8:00 roll call / assembly · 8:20 lessons begin · 3:20 lessons end.</p></div><div class="rounded-xl bg-parchment-50 p-3"><strong>Breaks</strong><p class="mt-1">10-minute short break, 30-minute mid-morning break and 60-minute lunch break.</p></div></div>
+          <p class="text-[11px] text-ink-800/65">Junior allocations follow KICD learning-area time allocation. Senior core, elective and support allocations follow published 2026 senior-school timetabling guidance; schools must confirm pathway subject combinations.</p>
+        </div><div id="public-timetable-wrap" class="bg-white rounded-3xl border border-parchment-200 shadow-card overflow-x-auto"></div>
       </div>
     </section>
 
@@ -1224,6 +1244,36 @@
               Send via WhatsApp
             </button>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="learning-library" class="py-14 sm:py-20 bg-parchment-50 border-t border-parchment-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div><span class="text-xs font-extrabold uppercase tracking-widest text-amberlit-600">Learn.lit resource centre</span><h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-forest-950 mt-1">Media, Oral Literature &amp; Diagrams</h2><p class="text-sm text-ink-800/75 mt-2">Short educational videos, a separate listening studio, original poetry, oral narrative examples and labelled science diagrams.</p></div>
+        <div id="resource-videos" class="space-y-4"><h3 class="font-serif text-2xl font-bold text-forest-950">Educational Videos</h3><p class="text-xs text-ink-800/70">Selected public educational clips remain hosted by their original publishers.</p>
+          <div class="grid md:grid-cols-2 gap-5">
+            <article class="bg-white rounded-2xl border border-parchment-200 overflow-hidden"><div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/_ty0OZass_E" title="BBC Bitesize: Photosynthesis and plant growth" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="p-4"><h4 class="font-bold text-forest-950">Photosynthesis and plant growth</h4><p class="text-xs text-ink-800/70 mt-1">BBC Bitesize for Teachers · Biology. Observe how plants make food and why photosynthesis matters.</p><a class="text-xs underline font-bold text-amberlit-700 mt-2 inline-block" href="https://www.youtube.com/watch?v=_ty0OZass_E" target="_blank" rel="noopener">Open original video</a></div></article>
+            <article class="bg-white rounded-2xl border border-parchment-200 overflow-hidden"><div class="aspect-video"><iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/DfbR2IjC80o" title="BBC Bitesize: Photosynthesis explained" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><div class="p-4"><h4 class="font-bold text-forest-950">Photosynthesis: a visual explanation</h4><p class="text-xs text-ink-800/70 mt-1">BBC Bitesize for Teachers · Biology. A second explanation with a demonstration of oxygen production.</p><a class="text-xs underline font-bold text-amberlit-700 mt-2 inline-block" href="https://www.youtube.com/watch?v=DfbR2IjC80o" target="_blank" rel="noopener">Open original video</a></div></article>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs"><a class="px-3 py-2 rounded-lg bg-white border border-parchment-200 underline" href="https://www.youtube.com/@khanacademy" target="_blank" rel="noopener">Khan Academy: Maths &amp; Science</a><a class="px-3 py-2 rounded-lg bg-white border border-parchment-200 underline" href="https://www.youtube.com/@LearnWithWill" target="_blank" rel="noopener">Learn with Will: Science, English &amp; Maths</a><a class="px-3 py-2 rounded-lg bg-white border border-parchment-200 underline" href="https://edu.youtube/" target="_blank" rel="noopener">YouTube for Education</a></div>
+        </div>
+        <div id="resource-audio" class="space-y-4"><h3 class="font-serif text-2xl font-bold text-forest-950">Audio Learning Studio</h3><p class="text-xs text-ink-800/70">This is separate from the video collection. Press Listen to hear short original lesson scripts using your browser’s speech voice; this is generated audio, not a downloaded recording.</p>
+          <div class="grid md:grid-cols-3 gap-4">
+            <article class="bg-white rounded-2xl border border-parchment-200 p-4 space-y-2"><h4 class="font-bold text-forest-950">Biology: Photosynthesis</h4><p class="text-xs text-ink-800/70">How green plants make food.</p><button type="button" data-read-audio="Photosynthesis is the process by which green plants use light energy, water and carbon dioxide to make glucose. Oxygen is released. Chlorophyll in chloroplasts absorbs light energy." class="px-4 py-2 rounded-lg bg-forest-900 text-white text-xs font-bold">▶ Listen</button></article>
+            <article class="bg-white rounded-2xl border border-parchment-200 p-4 space-y-2"><h4 class="font-bold text-forest-950">Mathematics: Fractions</h4><p class="text-xs text-ink-800/70">Numerator, denominator and equivalent fractions.</p><button type="button" data-read-audio="A fraction represents part of a whole. The numerator is the top number and shows how many parts are considered. The denominator is the bottom number and shows the total equal parts. Equivalent fractions have the same value." class="px-4 py-2 rounded-lg bg-forest-900 text-white text-xs font-bold">▶ Listen</button></article>
+            <article class="bg-white rounded-2xl border border-parchment-200 p-4 space-y-2"><h4 class="font-bold text-forest-950">English: Parts of Speech</h4><p class="text-xs text-ink-800/70">Nouns, verbs, adjectives and adverbs.</p><button type="button" data-read-audio="A noun names a person, place, thing or idea. A verb expresses an action or state. An adjective describes a noun. An adverb modifies a verb, adjective or another adverb." class="px-4 py-2 rounded-lg bg-forest-900 text-white text-xs font-bold">▶ Listen</button></article>
+          </div><button type="button" id="stop-learning-audio" class="px-4 py-2 rounded-lg bg-parchment-200 text-forest-950 text-xs font-bold">Stop audio</button>
+        </div>
+        <div id="original-poems" class="space-y-4"><h3 class="font-serif text-2xl font-bold text-forest-950">Ten Original Poems</h3><p class="text-xs text-ink-800/70">Original poems written for Learn.lit and attributed as requested.</p><div id="poems-grid" class="grid md:grid-cols-2 gap-4"></div></div>
+        <div id="oral-narratives" class="space-y-4"><h3 class="font-serif text-2xl font-bold text-forest-950">Ten Original Oral Narrative Examples</h3><p class="text-xs text-ink-800/70">Short model narratives covering common oral narrative types. Expand each story to read, retell or dramatise it.</p><div id="narratives-list" class="space-y-3"></div></div>
+        <div id="science-diagrams" class="space-y-4"><h3 class="font-serif text-2xl font-bold text-forest-950">Labelled Science Diagrams</h3><p class="text-xs text-ink-800/70">Original simplified teaching diagrams with descriptions. Use them as study aids and practise drawing each diagram independently.</p>
+          <div class="grid md:grid-cols-2 gap-5">
+            <article class="bg-white rounded-2xl border border-parchment-200 p-4"><h4 class="font-bold text-forest-950">Plant Cell</h4><svg viewBox="0 0 420 240" class="w-full h-auto" role="img" aria-label="Plant cell labelled with cell wall, membrane, nucleus, vacuole and chloroplast"><rect x="35" y="25" width="340" height="185" rx="32" fill="#e5f5dc" stroke="#28643e" stroke-width="8"/><rect x="48" y="38" width="314" height="159" rx="25" fill="none" stroke="#6c9b55" stroke-width="3"/><rect x="120" y="75" width="170" height="95" rx="15" fill="#c7e8ff" stroke="#4685a5" stroke-width="2"/><circle cx="90" cy="115" r="20" fill="#d9b7ef" stroke="#74469b" stroke-width="2"/><ellipse cx="315" cy="70" rx="17" ry="9" fill="#79bd70" stroke="#28643e"/><ellipse cx="315" cy="178" rx="17" ry="9" fill="#79bd70" stroke="#28643e"/><path d="M90 95 L55 55 L5 55 M200 75 L200 12 L250 12 M315 61 L350 28 L415 28 M200 170 L200 230 L270 230 M48 120 L8 155" fill="none" stroke="#273b30" stroke-width="1.5"/><g font-size="11" fill="#183a2f"><text x="5" y="48">Cell wall</text><text x="252" y="15">Vacuole</text><text x="350" y="24">Chloroplast</text><text x="270" y="238">Membrane</text><text x="5" y="168">Nucleus</text></g></svg><p class="text-xs text-ink-800/75 mt-2">The cell wall supports the cell; the membrane controls movement; the nucleus contains genetic material; the vacuole stores cell sap; chloroplasts contain chlorophyll for photosynthesis.</p></article>
+            <article class="bg-white rounded-2xl border border-parchment-200 p-4"><h4 class="font-bold text-forest-950">Animal Cell</h4><svg viewBox="0 0 420 240" class="w-full h-auto" role="img" aria-label="Animal cell labelled with membrane, cytoplasm, nucleus and mitochondrion"><ellipse cx="190" cy="125" rx="130" ry="88" fill="#ffe8d2" stroke="#b66d38" stroke-width="4"/><circle cx="170" cy="120" r="31" fill="#d8b7ee" stroke="#74469b" stroke-width="2"/><ellipse cx="255" cy="90" rx="24" ry="12" fill="#f4bd74" stroke="#a66b2c" stroke-width="2"/><path d="M240 90 q10 -12 20 0 q10 12 20 0" fill="none" stroke="#a66b2c" stroke-width="2"/><path d="M170 88 L170 30 L90 30 M255 78 L290 42 L390 42 M190 190 L190 230 L280 230 M60 125 L10 125" fill="none" stroke="#273b30" stroke-width="1.5"/><g font-size="11" fill="#183a2f"><text x="10" y="118">Membrane</text><text x="45" y="24">Nucleus</text><text x="295" y="38">Mitochondrion</text><text x="285" y="238">Cytoplasm</text></g></svg><p class="text-xs text-ink-800/75 mt-2">The membrane encloses the cell, cytoplasm holds organelles, the nucleus controls cell activities and mitochondria release usable energy during respiration.</p></article>
+            <article class="bg-white rounded-2xl border border-parchment-200 p-4"><h4 class="font-bold text-forest-950">Human Heart — Blood Flow</h4><svg viewBox="0 0 420 230" class="w-full h-auto" role="img" aria-label="Simplified blood flow through right and left sides of the heart"><rect x="35" y="45" width="140" height="145" rx="18" fill="#d9ecff" stroke="#3776a8" stroke-width="2"/><rect x="245" y="45" width="140" height="145" rx="18" fill="#ffe0df" stroke="#b84a48" stroke-width="2"/><text x="105" y="78" text-anchor="middle" font-size="13" fill="#173b5b">Right side</text><text x="315" y="78" text-anchor="middle" font-size="13" fill="#7a2626">Left side</text><text x="105" y="112" text-anchor="middle" font-size="11" fill="#173b5b">Body to lungs</text><text x="315" y="112" text-anchor="middle" font-size="11" fill="#7a2626">Lungs to body</text><path d="M175 120 H245 M235 110 L247 120 L235 130" stroke="#28643e" stroke-width="4" fill="none"/><text x="210" y="100" text-anchor="middle" font-size="10" fill="#183a2f">Lungs</text><text x="210" y="145" text-anchor="middle" font-size="10" fill="#183a2f">Oxygenation</text><text x="210" y="215" text-anchor="middle" font-size="10" fill="#183a2f">Simplified circulation</text></svg><p class="text-xs text-ink-800/75 mt-2">The right side receives oxygen-poor blood from the body and sends it to the lungs. The left side receives oxygen-rich blood from the lungs and pumps it around the body. This is a simplified flow illustration, not an anatomical cross-section.</p></article>
+            <article class="bg-white rounded-2xl border border-parchment-200 p-4"><h4 class="font-bold text-forest-950">Flower Structure</h4><svg viewBox="0 0 420 240" class="w-full h-auto" role="img" aria-label="Flower labelled with petals, stigma, style, ovary, anther and sepal"><path d="M205 112 C120 35 95 90 175 130 C90 170 130 215 205 150 C280 215 320 170 235 130 C315 90 290 35 205 112" fill="#f5b6cb" stroke="#a74e73" stroke-width="2"/><path d="M205 118 V185" stroke="#28643e" stroke-width="6"/><ellipse cx="205" cy="194" rx="24" ry="15" fill="#83b96c" stroke="#28643e" stroke-width="2"/><path d="M205 117 V72 M195 72 Q205 60 215 72" stroke="#28643e" stroke-width="3" fill="none"/><ellipse cx="150" cy="113" rx="8" ry="16" fill="#f0c35b" stroke="#9c7722"/><path d="M205 72 L250 35 L330 35 M205 150 L275 215 L365 215 M150 113 L95 70 L20 70 M205 194 L130 230 L35 230" fill="none" stroke="#273b30" stroke-width="1.5"/><g font-size="11" fill="#183a2f"><text x="332" y="38">Stigma</text><text x="368" y="219">Ovary</text><text x="8" y="64">Anther</text><text x="8" y="238">Sepal</text><text x="250" y="110">Petals</text><text x="215" y="180">Style</text></g></svg><p class="text-xs text-ink-800/75 mt-2">Petals attract pollinators; stigma receives pollen; style connects stigma to ovary; ovary contains ovules; anthers produce pollen; sepals protect the flower bud.</p></article>
+          </div>
         </div>
       </div>
     </section>
@@ -1513,6 +1563,7 @@
         <button type="button" data-close-modal="auth-modal" class="w-8 h-8 rounded-lg bg-parchment-100 text-forest-950 font-bold">&times;</button>
       </div>
       <div id="auth-current-status" class="hidden p-3 rounded-xl bg-parchment-100 text-xs text-forest-950"></div>
+      <div class="p-3 rounded-xl border border-amberlit-300 bg-amberlit-50 text-xs text-ink-800">Sign-in uses Netlify Identity when enabled. Teacher applicants are assigned Guest Mode by the server until the site administrator approves them. The site administrator must set the LEARNLIT_ADMIN_EMAIL environment variable in Netlify. If Identity is not enabled yet, sign-in remains unavailable.</div>
       <div id="auth-mode-tabs" class="flex gap-2">
         <button type="button" id="auth-login-mode" class="flex-1 px-3 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold">Log in</button>
         <button type="button" id="auth-register-mode" class="flex-1 px-3 py-2 rounded-xl bg-parchment-200 text-forest-950 text-xs font-bold">Create account</button>
@@ -2531,6 +2582,42 @@
       }
     ];
 
+    const LEARNLIT_POEMS = [
+      ['The Light of Learning','A little lamp can light the night,\nA little book can make things bright.\nEach page I turn, each fact I know,\nBecomes a seed that helps me grow.\nThe road is long, the steps are small,\nBut hope and work can conquer all.'],
+      ['Our Beautiful Land','From Turkana plains to mountain green,\nA thousand shades of life are seen.\nOur rivers sing, our forests stand,\nA precious home, our motherland.\nLet every child and elder care,\nFor earth is ours for all to share.'],
+      ['The Teacher’s Voice','A patient voice can clear the way,\nAnd turn a clouded mind to day.\nA guiding hand, a question kind,\nCan open doors within the mind.\nThe lesson ends, the values stay,\nAnd guide our choices every day.'],
+      ['The River’s Message','I travel far across the land,\nThrough rocky paths and grains of sand.\nI give the thirsty fields their drink,\nYet need your care, more than you think.\nKeep waste and poison far from me,\nAnd guard the gift of every sea.'],
+      ['The Seed','A seed lies quietly in the ground,\nNo cheering crowd, no trumpet sound.\nWith rain and warmth it starts to rise,\nAnd lifts its leaves towards the skies.\nSo nurture dreams with patient care,\nFor mighty trees begin down there.'],
+      ['A Friend Indeed','A friend will listen, not just speak,\nAnd help you rise when days are weak.\nA truthful word, a helping hand,\nCan make a stronger, kinder land.\nLet respect in all we do,\nAnd friendship bloom in me and you.'],
+      ['The School Bell','The morning bell begins the day,\nIt calls our curious minds to play.\nWith sums and stories, art and song,\nWe learn what makes our world grow strong.\nWe share our thoughts, we try anew,\nAnd find the strength in all we do.'],
+      ['The Honest Path','The honest path may take more time,\nBut truth is worth the steeper climb.\nNo borrowed praise, no hidden lie,\nCan lift a heart as truth can fly.\nWith courage let our actions say,\nWe choose the right in every way.'],
+      ['The Stars Above','The stars appear when day is done,\nLike silver lamps above the sun.\nThey teach us space is vast and wide,\nWith many worlds we have not tried.\nAsk questions, seek, and look afar,\nFor knowledge shines like every star.'],
+      ['Tomorrow Begins Today','Tomorrow waits beyond the hill,\nBut starts with what we learn and will.\nA careful choice, a task well done,\nA little progress, one by one.\nLet kindness lead and effort stay,\nFor we build tomorrow today.']
+    ];
+    const LEARNLIT_NARRATIVES = [
+      ['Myth — Why the Sun Travels Across the Sky','Long ago, people said the Sun lived in a quiet valley and feared crossing the mountains. The animals gathered and asked it to share light with every village. The eagle promised to guide it above the hills, while the tortoise reminded everyone that even slow journeys must begin. The Sun rose, followed the eagle’s path and brought light to distant homes. From then on, it crossed the sky each day. This imaginative story explains the Sun’s daily journey and teaches courage and service.','Myth · Courage and service'],
+      ['Legend — The Bridge Builder of the Valley','A trader named Naserian noticed that floods separated two neighbouring villages. She gathered elders, young people and skilled builders to make a safe crossing. Some doubted the work could succeed, but she listened to suggestions and organised the task. When the bridge was completed, families visited one another and exchanged goods more easily. People remembered her because her courage and leadership united the valley.','Legend · Leadership and cooperation'],
+      ['Animal Fable — The Hare and the Crane','Hare laughed when Crane carefully measured water in a shared garden. “You are too slow,” he said, and planted seeds without planning. Crane prepared the soil, spaced the seeds and watered them regularly. When dry days came, Hare’s crowded plants struggled, while Crane’s garden remained healthy. Hare asked for advice, and Crane showed him how planning and patience help a garden thrive. Hare thanked the bird and promised not to mock careful work again.','Animal fable · Patience and planning'],
+      ['Trickster Narrative — The Jackal’s Empty Promise','Jackal told the animals he knew a secret path to a field full of fruit. He demanded that each animal give him a share before revealing the route. They followed him and found an empty clearing. Tortoise asked Jackal to show the way again, but the group checked the map together. They found a real orchard nearby and shared the fruit fairly. The animals learnt to verify claims and value honesty over clever talk.','Trickster narrative · Honesty and critical thinking'],
+      ['Etiological Tale — How the Zebra Got Its Stripes','In an imaginative tale, Zebra once had a plain coat and wished to be recognised among the grassland animals. During a friendly painting festival, the animals offered different colours and patterns. Zebra chose dark and light bands because they reminded it of shade and sunlight moving across the grass. The other animals admired its choice. This fictional story offers an imaginative explanation for a natural feature; science explains animal colouring through biology and evolution.','Etiological tale · Imagination; not a scientific explanation'],
+      ['Ogre / Giant Narrative — The Stranger at the Cave','A village feared a giant said to live in a cave. One evening, a child heard a cry for help near the stream. The villagers approached together and discovered that the “giant” was a lonely, unusually tall herder whose foot was trapped beneath a fallen branch. They freed him and listened to his story. He had avoided the village because people feared his appearance. The two sides made peace, and the cave became a shelter for travellers.','Ogre / giant narrative · Empathy'],
+      ['Dilemma Narrative — The Lost Purse','Amina found a purse containing money and an identification card. Her family needed supplies, and she wondered whether to keep it or find its owner. She discussed the matter with her sister, who reminded her that the purse might be important to someone else. Amina took it to the school office, where the owner was contacted. The grateful owner collected it and thanked her. Amina felt proud that she had chosen honesty even when the decision was difficult.','Dilemma narrative · Moral choice'],
+      ['Historical / Community Narrative — The School Opens','Families in a remote settlement had to travel far for lessons. Community members met and agreed to build a small school. Parents gathered stones, craftspeople made desks, and volunteers prepared a reading room. A teacher arrived and began lessons beneath a simple roof. As more learners joined, the school grew and became a centre for meetings and shared projects. Elders tell the story to remind young people how cooperation and education can transform a community.','Historical / community narrative · Collective effort'],
+      ['Personal Experience Narrative — My First Day at a New School','I arrived at my new school holding my books tightly. The buildings seemed unfamiliar, and I worried that I would not make friends. A learner noticed me standing alone and offered to show me the classrooms. During break, we talked about our favourite subjects and discovered that we both enjoyed science. By the end of the day, I knew where to go and had made a friend. I learnt that a welcoming word can make a new place feel like home.','Personal experience narrative · Belonging'],
+      ['Wonder Tale — The Talking Baobab','At the edge of a village stood an old baobab tree. In a wonder tale, the tree spoke only when people gathered peacefully beneath its branches. One day, two families argued over a narrow footpath. The tree reminded them that both needed the path and that sharing it would benefit everyone. They agreed on simple rules and planted flowers along the edges. The tree fell silent, but the people continued to meet there whenever they needed to solve a problem.','Wonder tale · Dialogue and peace']
+    ];
+
+    function renderLearningLibraryText() {
+      const pg=document.getElementById('poems-grid'), ng=document.getElementById('narratives-list');
+      if(pg)pg.innerHTML=LEARNLIT_POEMS.map((p,i)=>'<article class="bg-white rounded-2xl border border-parchment-200 p-5"><h4 class="font-bold text-forest-950">'+(i+1)+'. '+p[0]+'</h4><p class="text-sm leading-7 whitespace-pre-line mt-2">'+p[1]+'</p><p class="text-xs font-semibold text-amberlit-700 mt-3">By Elvis Matika</p></article>').join('');
+      if(ng)ng.innerHTML=LEARNLIT_NARRATIVES.map((n,i)=>'<details class="bg-white rounded-2xl border border-parchment-200 p-4"><summary class="font-bold text-forest-950 cursor-pointer">'+(i+1)+'. '+n[0]+'</summary><p class="text-sm leading-7 mt-3">'+n[1]+'</p><p class="text-xs text-amberlit-700 mt-2">Type: '+n[2]+'</p></details>').join('');
+    }
+
+    function playLearningAudio(text) {
+      if(!('speechSynthesis' in window)){showToast('Audio unavailable','This browser does not support spoken audio.');return;}
+      window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=0.92;u.lang='en-KE';window.speechSynthesis.speak(u);
+    }
+
     // =========================================================================
     // 5. BOOTSTRAP & EVENT BINDING
     // =========================================================================
@@ -2544,7 +2631,7 @@
       if (storedUnlock) isOwnerUnlocked = true;
       const rememberedEmail = sessionStorage.getItem('learnlit_active_account') || '';
       if (rememberedEmail && learnerAccounts.some(a => a.email === rememberedEmail)) currentAccountEmail = rememberedEmail;
-      updateAuthHeader();
+      updateAuthHeader(); updateLiveClassAccess();
       updateOwnerButtonVisibility();
       applySettingsToDom();
       renderModules();
@@ -2557,6 +2644,8 @@
       syncOneOnOneRoom();
       renderOneOnOneBookings();
       renderTimetable();
+      renderSchoolTimetables();
+      renderLearningLibraryText();
       renderPricing();
       initCBCNavigator();
 
@@ -2566,6 +2655,8 @@
     });
 
     function bindEvents() {
+      document.querySelectorAll('[data-read-audio]').forEach(b=>b.addEventListener('click',()=>playLearningAudio(b.dataset.readAudio||'')));
+      document.getElementById('stop-learning-audio')?.addEventListener('click',()=>window.speechSynthesis?.cancel());
       // Stacked Sunrise Logo 5-Tap Owner Trigger
       document.getElementById('brand-logo-trigger')?.addEventListener('click', (e) => {
         logoTapCount += 1;
@@ -2947,12 +3038,13 @@
     // ACCOUNT LOGIN, STUDENT DEFAULTS & ADMIN-APPROVED TEACHER STATUS
     // =========================================================================
     function bindAccountEvents() {
+      document.getElementById('live-class-login-btn')?.addEventListener('click', () => { setAuthMode('login'); openModal('auth-modal'); });
       document.getElementById('auth-header-btn')?.addEventListener('click', () => {
         if (currentAccountEmail) {
           currentAccountEmail = '';
           document.getElementById('verified-teacher-tools-btn')?.classList.add('hidden');
           sessionStorage.removeItem('learnlit_active_account');
-          updateAuthHeader();
+          updateAuthHeader(); updateLiveClassAccess();
           showToast('Logged out', 'Your Learn.lit account has been signed out on this browser.');
         } else {
           setAuthMode('login');
@@ -2970,8 +3062,54 @@
         const year = document.getElementById('auth-year');
         if (graduate && year) year.value = 'Not applicable (graduate)';
       });
-      document.getElementById('auth-form')?.addEventListener('submit', handleAccountSubmit);
+      // Account registration and login are handled by Netlify Identity in the module script.
     }
+
+    function getCurrentLearnLitAccount() {
+      return learnerAccounts.find(a => a.email === currentAccountEmail) || null;
+    }
+    function canAccessLiveClasses() {
+      const a = getCurrentLearnLitAccount();
+      return Boolean(a && (a.role === 'student' || a.role === 'teacher'));
+    }
+    function requireLiveClassAccess() {
+      if (canAccessLiveClasses()) return true;
+      showToast('Live classes locked', currentAccountEmail ? 'Guest Mode remains locked until you are verified by the administrator.' : 'Please log in or register as a learner.');
+      if (!currentAccountEmail) { setAuthMode('login'); openModal('auth-modal'); }
+      return false;
+    }
+    function updateLiveClassAccess() {
+      const gate=document.getElementById('live-class-access-gate'), content=document.getElementById('live-class-protected-content');
+      if(!gate||!content)return;
+      const a=getCurrentLearnLitAccount(), allowed=Boolean(a&&(a.role==='student'||a.role==='teacher'));
+      gate.classList.toggle('hidden',allowed); content.classList.toggle('hidden',!allowed);
+      const m=document.getElementById('live-class-gate-message');
+      if(m)m.textContent=!a?'Live classes are available to signed-in learners and administrator-verified teachers only. Visitors must log in first.':a.role==='guest'?'Your teacher application is awaiting administrator verification. You are in Guest Mode and cannot enter live classes yet.':a.role==='teacher'?'Welcome, verified teacher. Your live classroom access is enabled.':'Welcome, learner. Your live classroom access is enabled.';
+    }
+
+    window.addEventListener('learnlit-identity-auth', event => {
+      const detail = event.detail || {};
+      const user = detail.user || null;
+      currentAccountEmail = user?.email || '';
+      if (user) {
+        const role = detail.role || 'guest';
+        const name = user.userMetadata?.full_name || user.name || user.email || 'Learner';
+        learnerAccounts = [{ id: user.id, name, email: user.email, role }];
+        sessionStorage.setItem('learnlit_active_account', user.email || '');
+      } else {
+        learnerAccounts = [];
+        sessionStorage.removeItem('learnlit_active_account');
+      }
+      if (detail.isAdmin) unlockOwnerFlag();
+      else {
+        isOwnerUnlocked = false;
+        localStorage.removeItem(OWNER_UNLOCK_KEY);
+        sessionStorage.removeItem(OWNER_UNLOCK_KEY);
+        updateOwnerButtonVisibility();
+      }
+      updateAuthHeader();
+      updateLiveClassAccess();
+    });
 
     function setAuthMode(mode) {
       authMode = mode;
@@ -3018,11 +3156,11 @@
               learnerAccounts = learnerAccounts.filter(a => a.id !== account.id);
               throw new Error('Complete all required teacher application details before submitting.');
             }
-            teacherVerificationRequests.push({ id: 'tr-' + Date.now().toString(36), accountId: account.id, name, email, category, course, institution, year: year || 'Not applicable', specificArea, status: 'pending', submittedAt: new Date().toISOString() });
+            teacherVerificationRequests.push({ id: 'tr-' + Date.now().toString(36), accountId: account.id, name, email, category, course, institution, year: year || 'Not applicable', specificArea, status: 'pending', submittedAt: new Date().toISOString() }); account.role = 'guest';
           }
           currentAccountEmail = email;
           sessionStorage.setItem('learnlit_active_account', email);
-          saveState(); updateAuthHeader(); closeModal('auth-modal');
+          saveState(); updateAuthHeader(); updateLiveClassAccess(); closeModal('auth-modal');
           const request = teacherVerificationRequests.find(r => r.email === email && r.status === 'pending');
 
           showToast('Account created', request ? 'Your application is saved for administrator review. You can use learner features while waiting.' : 'Your account is active as a learner.');
@@ -3031,8 +3169,8 @@
           if (!account || account.passwordHash !== digest) throw new Error('Email or password is incorrect.');
           currentAccountEmail = email;
           sessionStorage.setItem('learnlit_active_account', email);
-          updateAuthHeader(); closeModal('auth-modal');
-          const status = account.role === 'teacher' ? 'Your account is verified as a teacher.' : teacherVerificationRequests.some(r => r.email === email && r.status === 'pending') ? 'Your teacher request is pending admin review. You remain a student until approved.' : 'You are logged in as a student.';
+          updateAuthHeader(); updateLiveClassAccess(); closeModal('auth-modal');
+          const status = account.role === 'teacher' ? 'Your account is verified as a teacher.' : account.role === 'guest' ? 'Guest Mode: your teacher application awaits administrator verification. Live classes remain locked.' : 'You are logged in as a learner.';
           showToast('Welcome to Learn.lit', status);
         }
       } catch (err) {
@@ -3045,10 +3183,10 @@
     function updateAuthHeader() {
       const btn = document.getElementById('auth-header-btn');
       if (!btn) return;
-      if (!currentAccountEmail) { btn.textContent = 'Log in / Register'; return; }
+      if (!currentAccountEmail) { btn.textContent = 'Log in / Register'; document.getElementById('verified-teacher-tools-btn')?.classList.add('hidden'); return; }
       const account = learnerAccounts.find(a => a.email === currentAccountEmail);
       if (!account) { currentAccountEmail = ''; btn.textContent = 'Log in / Register'; return; }
-      btn.textContent = `${account.name.split(' ')[0]} · ${account.role === 'teacher' ? 'Teacher' : 'Learner'} · Log out`;
+      btn.textContent = `${account.name.split(' ')[0]} · ${account.role === 'teacher' ? 'Verified Teacher' : account.role === 'guest' ? 'Guest Mode' : 'Learner'} · Log out`;
       let teacherTools = document.getElementById('verified-teacher-tools-btn');
       if (account.role === 'teacher') {
         if (!teacherTools) {
@@ -3064,7 +3202,44 @@
       } else if (teacherTools) teacherTools.classList.add('hidden');
     }
 
+    async function renderIdentityTeacherQueue() {
+      const host = document.getElementById('admin-teacher-requests-list');
+      if (!host) return;
+      host.innerHTML = '<p class="text-xs text-ink-800/65 p-4 bg-parchment-50 rounded-xl">Loading teacher applications…</p>';
+      try {
+        const response = await fetch('/api/teacher-requests', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'Unable to load teacher applications.');
+        const requests = payload.requests || [];
+        if (!requests.length) {
+          host.innerHTML = '<p class="text-xs text-ink-800/65 p-4 bg-parchment-50 rounded-xl">There are no pending teacher verification requests.</p>';
+          return;
+        }
+        host.innerHTML = requests.map(r => {
+          const a = r.application || {};
+          return '<div class="p-4 rounded-2xl border border-parchment-200 bg-parchment-50 space-y-2"><div class="font-bold text-sm text-forest-950">'+escapeHtml(r.name)+'</div><div class="text-xs text-ink-800/80">'+escapeHtml(r.email)+'</div><div class="text-xs text-ink-800/80">Status: '+escapeHtml(a.qualification || '')+'</div><div class="text-xs text-ink-800/80">Course: '+escapeHtml(a.course || '')+'</div><div class="text-xs text-ink-800/80">Institution: '+escapeHtml(a.institution || '')+'</div><div class="text-xs text-ink-800/80">Year: '+escapeHtml(a.year || 'Not applicable')+'</div><div class="flex gap-2 pt-1"><button type="button" data-identity-teacher-decision="approve" data-identity-user="'+escapeAttr(r.userId)+'" class="px-4 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold">Approve teacher</button><button type="button" data-identity-teacher-decision="reject" data-identity-user="'+escapeAttr(r.userId)+'" class="px-4 py-2 rounded-xl bg-parchment-200 text-forest-950 text-xs font-bold">Reject</button></div></div>';
+        }).join('');
+        host.querySelectorAll('[data-identity-teacher-decision]').forEach(button => button.addEventListener('click', () => decideIdentityTeacherRequest(button.dataset.identityUser, button.dataset.identityTeacherDecision)));
+      } catch (error) {
+        host.innerHTML = '<p class="text-xs text-red-700 p-4 bg-red-50 rounded-xl">'+escapeHtml(error.message || 'Teacher queue unavailable.')+'</p>';
+      }
+    }
+
+    async function decideIdentityTeacherRequest(userId, decision) {
+      if (!isOwnerUnlocked) { showToast('Admin access required', 'Only the site administrator can verify teachers.'); return; }
+      try {
+        const response = await fetch('/api/teacher-requests', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ userId, decision }) });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'Unable to update teacher status.');
+        showToast('Teacher review saved', payload.message);
+        renderIdentityTeacherQueue();
+      } catch (error) {
+        showToast('Teacher review failed', error.message || 'Please try again.');
+      }
+    }
+
     function renderTeacherVerificationRequests() {
+      if (window.learnlitIdentityEnabled && isOwnerUnlocked) { renderIdentityTeacherQueue(); return; }
       const host = document.getElementById('admin-teacher-requests-list');
       if (!host) return;
       const requests = teacherVerificationRequests.filter(r => r.status === 'pending');
@@ -3081,8 +3256,8 @@
       request.status = approve ? 'approved' : 'rejected';
       request.reviewedAt = new Date().toISOString();
       const account = learnerAccounts.find(a => a.id === request.accountId);
-      if (account) account.role = approve ? 'teacher' : 'student';
-      saveState(); renderTeacherVerificationRequests(); updateAuthHeader();
+      if (account) account.role = approve ? 'teacher' : 'guest';
+      saveState(); renderTeacherVerificationRequests(); updateAuthHeader(); updateLiveClassAccess();
       showToast(approve ? 'Teacher verified' : 'Request declined', approve ? `${request.name} is now a verified Learn.lit teacher.` : `${request.name} remains a student.`);
     }
 
@@ -3995,7 +4170,8 @@
 
     // =========================================================================
     // 14. 1-ON-1 INTERACTIVE ONLINE VIDEO CLASS
-    // =========================================================================    function renderOpenSlotsChips() {
+    // =========================================================================
+    function renderOpenSlotsChips() {
       const box = document.getElementById('o1o-open-slots-chips');
       if (!box) return;
       box.innerHTML = openOneOnOneSlots.map(s => `
@@ -4129,6 +4305,7 @@
     }
 
     async function toggleCameraStream() {
+      if (!requireLiveClassAccess()) return;
       if (o1oCamActive) {
         stopCameraStream(true);
       } else {
@@ -4187,6 +4364,7 @@
     }
 
     function toggleOneOnOneTimer() {
+      if (!requireLiveClassAccess()) return;
       const btn = document.getElementById('o1o-timer-toggle-btn');
       if (o1oTimerRunning) {
         o1oTimerRunning = false;
@@ -4248,6 +4426,7 @@
     }
 
     function expandOneOnOneModal() {
+      if (!requireLiveClassAccess()) return;
       if (o1oRoomExpanded) return;
       const ws = document.getElementById('o1o-room-workspace');
       const body = document.getElementById('o1o-modal-body');
@@ -4282,6 +4461,7 @@
     }
 
     function saveOneOnOneBooking(e) {
+      if (!requireLiveClassAccess()) return;
       e.preventDefault();
       const d = collectOneOnOnePayload();
       studentRequests.unshift({
@@ -4299,6 +4479,7 @@
     }
 
     function sendOneOnOneWhatsApp() {
+      if (!requireLiveClassAccess()) return;
       const d = collectOneOnOnePayload();
       const phone = (siteSettings.contactPhone || '+254701657748').replace(/[^\d]/g, '');
       const text = `Hello ${siteSettings.ownerName}, I would like to book a Learn.lit (${siteSettings.slogan}) 1-on-1 Live Video Class:\n• Pillar: ${d.pillarLabel}\n• Duration: ${d.duration} min (${d.feeLabel})\n• Slot: ${d.slot || 'Next open slot'}\n• Name: ${d.learnerName || 'Learner'}\n• Contact: ${d.learnerContact || ''}\n• Payment: ${siteSettings.paymentMethod}\n• Topic: ${d.topicNotes || 'English & Kiswahili tutoring'}`;
@@ -4306,6 +4487,7 @@
     }
 
     function sendOneOnOneEmail() {
+      if (!requireLiveClassAccess()) return;
       const d = collectOneOnOnePayload();
       const subject = `Learn.lit 1-on-1 Live Video Class — ${d.pillarLabel}`;
       const body = `Hello ${siteSettings.ownerName},\n\nPillar: ${d.pillarLabel}\nDuration: ${d.duration} min (${d.feeLabel})\nPreferred Slot: ${d.slot}\nName: ${d.learnerName}\nContact: ${d.learnerContact}\nPayment Method: ${siteSettings.paymentMethod}\nTopic: ${d.topicNotes}`;
@@ -4334,6 +4516,34 @@
     // =========================================================================
     // 15. BALANCED WEEKLY ROUTINE TIMETABLE
     // =========================================================================
+    const SCHOOL_DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+    const SCHOOL_TIMES=['8:20–9:00','9:00–9:40','9:50–10:30','10:30–11:10','11:40–12:20','12:20–1:00','2:00–2:40','2:40–3:20'];
+    const JUNIOR_WEEK=[
+      ['English','Mathematics','Kiswahili','Integrated Science','English','Social Studies','Creative Arts & Sports','Religious Education'],
+      ['Mathematics','Integrated Science','English','Agriculture','Kiswahili','Pre-Technical Studies','Social Studies','Creative Arts & Sports'],
+      ['Kiswahili','English','Mathematics','Religious Education','Integrated Science','Agriculture','Pre-Technical Studies','Creative Arts & Sports'],
+      ['Integrated Science','Mathematics','Social Studies','Creative Arts & Sports','Religious Education','Pre-Technical Studies','Agriculture','Kiswahili'],
+      ['Creative Arts & Sports','English','Mathematics','Integrated Science','Social Studies','Religious Education','Agriculture','Pre-Technical Studies']
+    ];
+    const SENIOR_WEEK=[
+      ['Community Service Learning','Pastoral / Religious Instruction','ICT Skills','Core Mathematics / Essential Mathematics','Pathway Option 3','Physical Education','Kiswahili','English'],
+      ['Physical Education','Pathway Option 1','Community Service Learning','Pathway Option 1','Learner Personal / Group Study','Pathway Option 2','Community Service Learning','Pathway Option 3'],
+      ['Physical Education','Kiswahili','Core Mathematics / Essential Mathematics','Kiswahili','Pathway Option 3','Pathway Option 1','English','Kiswahili'],
+      ['Kiswahili','Pathway Option 3','English','Pathway Option 2','English','Pathway Option 2','Pathway Option 3','Pathway Option 2'],
+      ['ICT Skills','Core Mathematics / Essential Mathematics','Pathway Option 2','Pathway Option 1','Core Mathematics / Essential Mathematics','English','Pathway Option 1','Core Mathematics / Essential Mathematics']
+    ];
+    function schoolTable(id,week){
+      const host=document.getElementById(id);if(!host)return;
+      const head='<thead><tr class="bg-forest-950 text-white"><th class="p-2">Day</th>'+SCHOOL_TIMES.map((t,i)=>'<th class="p-2 whitespace-nowrap">P'+(i+1)+'<br><span class="font-normal text-[10px]">'+t+'</span></th>').join('')+'</tr></thead>';
+      const body=week.map((day,i)=>'<tr class="border-b border-parchment-200"><th class="p-2 text-left bg-parchment-50">'+SCHOOL_DAYS[i]+'</th>'+day.map(x=>'<td class="p-2 min-w-[120px]">'+x+'</td>').join('')+'</tr>').join('');
+      host.innerHTML='<table class="w-full text-[11px] border-collapse">'+head+'<tbody>'+body+'</tbody></table>';
+    }
+    function renderSchoolTimetables(){
+      schoolTable('junior-school-timetable',JUNIOR_WEEK);schoolTable('senior-school-timetable',SENIOR_WEEK);
+      document.getElementById('junior-timetable-tab')?.addEventListener('click',()=>{document.getElementById('junior-timetable-panel')?.classList.remove('hidden');document.getElementById('senior-timetable-panel')?.classList.add('hidden');});
+      document.getElementById('senior-timetable-tab')?.addEventListener('click',()=>{document.getElementById('senior-timetable-panel')?.classList.remove('hidden');document.getElementById('junior-timetable-panel')?.classList.add('hidden');});
+    }
+
     function renderTimetable() {
       const wrap = document.getElementById('public-timetable-wrap');
       if (!wrap) return;
@@ -4962,6 +5172,24 @@
     let cbcActiveLevel = 'junior';
     let cbcActiveArea = '';
     let cbcActiveSubject = '';
+    let cbcActivePathway = 'STEM';
+
+    // Senior School is presented through the three official broad pathways.
+    // These subject groupings are a navigation guide; final subject choices
+    // must still be checked against the current KICD design and school offer.
+    const CBC_SENIOR_PATHWAYS = {
+      'STEM': ['Agriculture', 'Computer Studies', 'Home Science', 'Information Communication Technology', 'Biology', 'Chemistry', 'Physics', 'General Science', 'Essential Mathematics', 'Core Mathematics', 'Building and Construction', 'Metalwork', 'Woodwork', 'Aviation', 'Electricity', 'Power Mechanics', 'Media Technology', 'Marine and Fisheries Technology'],
+      'Social Sciences': ['English', 'Literature in English', 'Indigenous Languages', 'Kiswahili', 'Fasihi ya Kiswahili', 'Arabic', 'French', 'German', 'Mandarin Chinese', 'Christian Religious Education', 'Islamic Religious Education', 'Hindu Religious Education', 'Community Service Learning', 'Business Studies', 'History and Citizenship', 'Geography'],
+      'Arts & Sports Science': ['Physical Education', 'Sports and Recreation', 'Music and Dance', 'Theatre and Film', 'Fine Arts']
+    };
+
+    function getCBCVisibleAreas() {
+      const areas = CBC_CATALOGUE[cbcActiveLevel] || [];
+      if (cbcActiveLevel !== 'senior') return areas;
+      const pathwaySubjects = CBC_SENIOR_PATHWAYS[cbcActivePathway] || [];
+      return areas.map(area => ({ ...area, subjects: area.subjects.filter(subject => pathwaySubjects.includes(subject)) }))
+        .filter(area => area.subjects.length > 0);
+    }
 
     // Grade-specific content transcribed into original learner-friendly notes from
     // KICD's reviewed Grade 7 curriculum designs (2024). This is not KICD-approved
@@ -5097,6 +5325,345 @@
             { type: 'short', q: 'Give two ways learners can promote peaceful coexistence in school.', answer: 'Respect differences; listen to others; resolve disagreements through dialogue; avoid discrimination; cooperate and follow fair rules.', marking: 'Award marks for any two relevant actions.' }
           ]
         },
+        'Kiswahili': {
+          summary: 'Mtaala wa Kiswahili wa Gredi ya 7 hukuza uwezo wa kusikiliza, kuzungumza, kusoma, kuandika na kutumia sarufi katika miktadha ya kila siku. Maelezo haya yameandikwa upya kwa lugha rahisi na kufuata mada ndogo za muundo wa KICD uliorekebishwa mwaka wa 2024.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/Kiswahili-Grade-7-.pdf',
+          strands: [
+            { name: '1.0 Kusikiliza na Kuzungumza', subs: [
+              { name: '1.1.1 Kusikiliza na Kujibu: Mazungumzo', notes: 'Mazungumzo ni mawasiliano ya watu wawili au zaidi. Sikiliza kwa makini, tambua ujumbe mkuu, subiri zamu yako na ujibu kwa kauli zinazohusiana na mada. Tumia lugha ya heshima na sauti inayofaa.' },
+              { name: '2.1.1 Kusikiliza kwa Kina: Sauti /dh/ na /th/', notes: 'Sauti /dh/ na /th/ hutofautiana katika namna zinavyotamkwa. Sikiliza mifano ya maneno yenye sauti hizi, zitambue katika matamshi na uzitamke kwa usahihi bila kuzichanganya.' },
+              { name: '3.1.1 Tanzu za Fasihi: Fasihi Andishi na Simulizi', notes: 'Fasihi simulizi huwasilishwa kwa njia ya mdomo na fasihi andishi huwasilishwa kwa maandishi. Tanzu za fasihi simulizi ni pamoja na hadithi, methali, vitendawili na nyimbo; fasihi andishi hujumuisha kazi kama riwaya, tamthilia na ushairi.' },
+              { name: '4.1.1 Nyimbo: Nyimbo za Watoto na Bembelezi', notes: 'Nyimbo za watoto huburudisha, kufundisha na kukuza lugha. Bembelezi huimbwa kwa mtoto kwa sauti tulivu ili kumtuliza. Zingatia ujumbe, mahadhi, marudio na mazingira ya uimbaji.' },
+              { name: '5.1.1 Mazungumzo Mahususi', notes: 'Mazungumzo mahususi huzingatia lengo na muktadha fulani, kama kuomba msaada, kutoa maelekezo au kuuliza huduma. Chagua msamiati na kauli zinazofaa, sikiliza mwenzako na ujibu kwa uwazi.' },
+              { name: '6.1.1 Kusikiliza kwa Kufasiri', notes: 'Kusikiliza kwa kufasiri ni kuelewa maana inayokusudiwa na mzungumzaji, hata pale ambapo haijasemwa moja kwa moja. Tumia muktadha, toni, msisitizo na vidokezo vya lugha kufikia hitimisho linalofaa.' },
+              { name: '7.1.1 Kusikiliza kwa Ufahamu: Ufahamu wa Kusikiliza', notes: 'Ufahamu wa kusikiliza hupima uwezo wa kuelewa ujumbe unaosikika. Tambua wahusika, mahali, wakati, hoja kuu na maelezo muhimu; kisha jibu maswali kwa kutegemea ulichosikia.' },
+              { name: '8.1.1 Kuzungumza ili Kupasha Habari', notes: 'Kupasha habari ni kutoa taarifa kwa watu wengine kwa mpangilio unaoeleweka. Taja mada, eleza hoja muhimu kwa mfuatano, tumia lugha sanifu na uhakikishe taarifa ni sahihi.' },
+              { name: '9.1.1 Kusikiliza kwa Kina: Sauti /d/ na /nd/', notes: 'Sauti /d/ na /nd/ hutofautiana katika utamkaji. Sikiliza na kulinganisha maneno yenye sauti hizi, tambua mahali zinapotokea na uzitamke wazi katika maneno na sentensi.' },
+              { name: '10.1.1 Nyimbo: Nyimbo za Kazi na Nyimbo za Dini', notes: 'Nyimbo za kazi huimbwa wakati wa shughuli za pamoja na zinaweza kuratibu juhudi au kuhamasisha. Nyimbo za dini huonyesha imani na ibada. Chunguza dhamira, ujumbe na muktadha wa kila wimbo.' },
+              { name: '11.1.1 Kuzungumza kwa Kuambatanisha na Vitendo/Ishara', notes: 'Mawasiliano huimarishwa kwa kuambatanisha maneno na ishara, miondoko na sura ya uso. Tumia ishara zinazolingana na ujumbe, epuka vitendo vinavyoweza kutafsiriwa vibaya na zingatia hadhira.' },
+              { name: '12.1.1 Kusikiliza kwa Makini', notes: 'Kusikiliza kwa makini kunahitaji kuelekeza fikira kwa mzungumzaji, kutomkatiza na kuuliza maswali ya ufafanuzi. Mwangalie mzungumzaji kwa heshima na utoe mrejesho unaoonyesha umeelewa.' },
+              { name: '13.1.1 Wahusika katika Nyimbo', notes: 'Wahusika katika nyimbo ni watu au viumbe wanaotajwa au kuwakilishwa katika wimbo. Tambua wahusika wakuu, nafasi zao na jinsi wanavyohusiana na ujumbe wa wimbo.' },
+              { name: '14.1.1 Lugha katika Nyimbo', notes: 'Lugha ya nyimbo inaweza kutumia urudiaji, tamathali za semi, taswira na msamiati maalumu. Tambua vipengele hivi na ueleze jinsi vinavyosaidia kuwasilisha hisia na ujumbe.' },
+              { name: '15.1.1 Kusikiliza Habari na Kujibu', notes: 'Unaposikiliza habari, tambua tukio, wahusika, mahali, wakati na sababu. Tofautisha ukweli na maoni, andika hoja kuu na ujibu maswali kwa kutumia taarifa iliyotolewa.' }
+            ]},
+            { name: '2.0 Kusoma', subs: [
+              { name: '1.2.1 Kusoma kwa Ufahamu: Kifungu cha Simulizi', notes: 'Kifungu cha simulizi husimulia matukio kwa mpangilio. Soma kwa makini, tambua wahusika, mandhari na mfuatano wa matukio, kisha eleza ujumbe na msamiati mpya.' },
+              { name: '2.2.1 Kusoma kwa Mapana: Matini ya Kujichagulia', notes: 'Kusoma kwa mapana ni kusoma matini mbalimbali kwa ajili ya maarifa na burudani. Chagua kitabu au matini inayofaa, weka lengo la usomaji na rekodi mambo mapya uliyojifunza.' },
+              { name: '3.2.1 Kusoma kwa Kina: Novela', notes: 'Novela ni kazi ya kubuni ya kinathari ambayo kwa kawaida ni ndefu kuliko hadithi fupi na fupi kuliko riwaya. Chunguza ploti, wahusika, mandhari na dhamira kwa kiwango kinachofaa Gredi ya 7.' },
+              { name: '4.2.1 Kusoma kwa Ufasaha', notes: 'Kusoma kwa ufasaha kunahusisha usahihi, kasi inayofaa na hisia. Zingatia alama za uakifishaji, tamka maneno vizuri na hakikisha unasoma kwa kuelewa.' },
+              { name: '5.2.1 Kusoma kwa Ufahamu', notes: 'Kusoma kwa ufahamu ni kuelewa maana ya matini. Jibu maswali ya moja kwa moja, fanya hitimisho kutokana na vidokezo na uunge mkono majibu yako kwa ushahidi wa matini.' },
+              { name: '6.2.1 Kusoma kwa Kina: Maudhui na Dhamira', notes: 'Maudhui ni masuala yanayojitokeza katika kazi ya fasihi, ilhali dhamira ni wazo kuu analolenga mwandishi. Tambua matukio yanayodhihirisha maudhui na ueleze dhamira kwa ushahidi.' },
+              { name: '7.2.1 Ufupisho', notes: 'Ufupisho ni kueleza hoja muhimu za matini kwa maneno machache bila kupotosha maana. Ondoa mifano isiyo ya lazima na marudio, tumia lugha yako na zingatia idadi ya maneno inayoombwa.' },
+              { name: '8.2.1 Kusoma kwa Kina: Mandhari na Ploti', notes: 'Mandhari ni mahali na wakati ambapo matukio hutokea. Ploti ni mpangilio wa matukio katika kazi ya fasihi. Eleza jinsi mandhari inavyoathiri matukio na wahusika.' },
+              { name: '9.2.1 Kusoma kwa Ufahamu: Kifungu cha Kushawishi', notes: 'Kifungu cha kushawishi hulenga kumfanya msomaji akubali msimamo fulani. Tambua dai kuu, sababu, mifano na lugha ya ushawishi; tathmini kama hoja zina ushahidi wa kutosha.' },
+              { name: '10.2.1 Kusoma kwa Kina: Wahusika', notes: 'Wahusika ni viumbe wanaoshiriki katika matukio ya kazi ya fasihi. Eleza sifa zao kwa kutegemea maneno, matendo na maamuzi yao, na uonyeshe mchango wao katika ploti.' },
+              { name: '11.2.1 Kusoma kwa Mapana: Matini ya Kujichagulia', notes: 'Soma matini mbalimbali zinazolingana na kiwango chako. Tumia kamusi inapohitajika, andika msamiati mpya na tathmini jinsi usomaji unavyokuza maarifa na matumizi ya lugha.' },
+              { name: '12.2.1 Kusoma kwa Ufasaha', notes: 'Endeleza ufasaha kwa kusoma vifungu mara kwa mara. Tamka maneno kwa usahihi, tumia mapumziko yanayofaa na badili kiimbo kulingana na aina ya sentensi.' },
+              { name: '13.2.1 Kusoma kwa Kina: Mbinu za Lugha', notes: 'Mbinu za lugha ni matumizi maalumu ya maneno yanayoongeza mvuto na maana, kama tashbihi, sitiari, tashihisi na takriri. Zitambue na ueleze athari zake katika matini.' },
+              { name: '14.2.1 Kusoma kwa Ufahamu: Kifungu cha Mjadala', notes: 'Kifungu cha mjadala huwasilisha hoja zinazounga mkono au kupinga suala. Tambua pande tofauti, hoja na mifano, kisha toa muhtasari usioegemea upande bila sababu.' },
+              { name: '15.2.1 Ufupisho', notes: 'Unapofupisha, soma matini yote, bainisha hoja kuu, zipange kwa mantiki na uziandike kwa ufupi kwa lugha yako. Hakikisha hakuna hoja muhimu iliyopotea au maana kubadilika.' }
+            ]},
+            { name: '3.0 Kuandika', subs: [
+              { name: '1.3.1 Viakifishi: Herufi Kubwa na Kikomo', notes: 'Herufi kubwa hutumika mwanzoni mwa sentensi na katika majina maalumu. Kikomo huwekwa mwishoni mwa sentensi arifu. Matumizi sahihi ya viakifishi hufanya maandishi yaeleweke.' },
+              { name: '2.3.1 Barua ya Kirafiki ya Kutoa Mwaliko', notes: 'Barua ya kirafiki ya mwaliko humjulisha rafiki kuhusu tukio na kumkaribisha. Jumuisha anwani na tarehe inapohitajika, salamu, sababu ya mwaliko, mahali, tarehe na wakati wa tukio, kisha hitimisha kwa heshima.' },
+              { name: '3.3.1 Insha za Kubuni', notes: 'Insha za kubuni hutumia ubunifu kuwasilisha tukio au wazo. Panga mawazo kabla ya kuandika, tumia aya zilizoungana, msamiati unaofaa na hitimisho linalokamilisha ujumbe.' },
+              { name: '4.3.1 Insha za Kubuni: Masimulizi', notes: 'Insha ya masimulizi husimulia tukio au mfululizo wa matukio. Jenga mwanzo unaovutia, wahusika na mandhari, matukio yenye mtiririko na mwisho unaoeleweka.' },
+              { name: '5.3.1 Insha ya Maelekezo', notes: 'Insha ya maelekezo hueleza hatua za kutekeleza jambo. Tumia mpangilio wa hatua, vitenzi vya maagizo, viunganishi vya mfuatano na lugha iliyo wazi ili msomaji aweze kufuata.' },
+              { name: '6.3.1 Insha za Kubuni: Picha', notes: 'Insha inayotokana na picha hujengwa kwa kuchunguza wahusika, mazingira na shughuli zinazoonekana. Tumia picha kama kichocheo cha kubuni matukio yenye mantiki bila kupuuza maelezo muhimu.' },
+              { name: '7.3.1 Insha za Kubuni: Maelezo', notes: 'Insha ya maelezo hufafanua mtu, mahali, kitu au tukio. Panga maelezo kutoka jumla hadi mahususi na tumia vivumishi na msamiati sahihi ili kujenga picha akilini mwa msomaji.' },
+              { name: '8.3.1 Viakifishi: Mabano na Kistari Kifupi', notes: 'Mabano huingiza maelezo ya ziada yasiyokatiza sentensi kuu. Kistari kifupi kinaweza kuonyesha uhusiano au kuunganisha vipashio kulingana na muktadha. Tumia alama hizi kwa uangalifu.' },
+              { name: '9.3.1 Insha za Kubuni: Masimulizi', notes: 'Andika masimulizi yenye mtiririko wa wakati na uhusiano wa sababu na matokeo. Tumia aya kutenganisha hatua za tukio na uhakikishe kila sehemu inachangia hadithi.' },
+              { name: '10.3.1 Barua ya Kuomba Msamaha', notes: 'Barua ya kuomba msamaha hutambua kosa na kuonyesha majuto ya kweli. Eleza jambo lililotokea kwa uwazi, kubali wajibu, omba msamaha na eleza namna utakavyoepuka kurudia kosa.' },
+              { name: '11.3.1 Insha za Kubuni: Maelezo', notes: 'Katika insha ya maelezo, chagua sifa muhimu na uzipange kwa utaratibu. Tumia mifano na maelezo ya hisi kwa kiasi, epuka marudio na hakikisha lugha ni sahihi.' },
+              { name: '12.3.1 Hotuba ya Kupasha Habari', notes: 'Hotuba ya kupasha habari hutoa taarifa kwa hadhira. Anza kwa salamu na utangulizi, wasilisha hoja kwa mpangilio, tumia lugha rasmi inayofaa na umalizie kwa muhtasari au shukrani.' },
+              { name: '13.3.1 Insha ya Kubuni: Maelezo', notes: 'Boresha insha ya maelezo kwa kutumia aya zenye mada moja, sentensi zinazofafanua na msamiati mahsusi. Kagua tahajia, uakifishaji na uhusiano wa mawazo.' },
+              { name: '14.3.1 Insha ya Maelekezo', notes: 'Maelekezo mazuri huwa na hatua sahihi na zinazofuatana. Tumia maneno kama kwanza, kisha, baada ya hapo na hatimaye; usiache hatua muhimu wala kuchanganya mpangilio.' },
+              { name: '15.3.1 Kuandika Kidijitali: Baruapepe', notes: 'Baruapepe ni ujumbe wa kielektroniki. Andika anwani sahihi ya mpokeaji, mada fupi, salamu, ujumbe ulio wazi na hitimisho la heshima. Usishiriki taarifa za siri na kagua ujumbe kabla ya kutuma.' }
+            ]},
+            { name: '4.0 Sarufi', subs: [
+              { name: '1.4.1 Aina za Nomino: Nomino za Makundi na Nomino za Dhahania', notes: 'Nomino za makundi hutaja mkusanyiko wa vitu au viumbe, kama kundi la wanafunzi. Nomino za dhahania hutaja hali au dhana zisizoweza kushikwa, kama furaha na ujasiri. Zitambue na uzitumie katika sentensi.' },
+              { name: '2.4.1 Vihusishi: Vihusishi vya -a Unganifu na Vihusishi vya Sababu', notes: 'Vihusishi huonyesha uhusiano baina ya maneno. Kiunganishi cha -a huonyesha umilikaji au uhusiano, kama kitabu cha mwanafunzi. Vihusishi vya sababu hueleza chanzo cha jambo; chagua umbo linalofaa katika sentensi.' },
+              { name: '3.4.1 Aina za Nomino: Nomino za Wingi na Nomino za Vitenzi-jina', notes: 'Nomino za wingi hutaja vitu vinavyochukuliwa kama wingi, ilhali nomino za vitenzi-jina hutokana na vitenzi na hutaja tendo kama dhana, kwa mfano kusoma. Zitofautishe kwa matumizi yake katika sentensi.' },
+              { name: '4.4.1 Nyakati na Hali: Wakati Uliopo, Uliopita na Ujao', notes: 'Wakati uliopo huonyesha tendo linalofanyika sasa au mazoea, wakati uliopita huonyesha tendo lililokamilika na wakati ujao huonyesha litakalofanyika. Tumia viambishi vya wakati kwa usahihi.' },
+              { name: '5.4.1 Nyakati na Hali: Uliopita Hali ya Kuendelea na Ujao Hali ya Kuendelea', notes: 'Hali ya kuendelea huonyesha tendo linaloendelea katika wakati fulani. Tofautisha tendo lililokuwa likiendelea na litakalokuwa likiendelea baadaye kwa kutumia viambishi na miundo sahihi.' },
+              { name: '6.4.1 Vitenzi: Vitenzi Vikuu na Vitenzi Visaidizi', notes: 'Kitenzi kikuu hubeba maana kuu ya tendo, ilhali kitenzi kisaidizi husaidia kuonyesha wakati, hali au uwezekano. Tambua kila aina katika sentensi na uzitumie kwa upatanisho sahihi.' },
+              { name: '7.4.1 Vitenzi Vishirikishi', notes: 'Vitenzi vishirikishi huunganisha kiima na maelezo yake au hali yake. Huonyesha utambulisho, sifa au hali ya kiima. Vitumie kuunda sentensi zinazoeleweka na zenye upatanisho.' },
+              { name: '8.4.1 Ngeli na Upatanisho wa Kisarufi: Ngeli ya A-WA na U-I', notes: 'Ngeli huainisha nomino kulingana na upatanisho wake. Katika A-WA, upatanisho huonekana kwa majina ya watu kama mtoto/watoto; U-I hujumuisha majina kama mti/miti. Linganisha nomino na vivumishi na vitenzi vinavyoandamana nayo.' },
+              { name: '9.4.1 Ngeli na Upatanisho wa Kisarufi: Ngeli ya KI-VI na LI-YA', notes: 'Ngeli ya KI-VI hujumuisha nomino kama kitabu/vitabu, na LI-YA hujumuisha majina kama jicho/macho. Hakikisha viambishi vya vivumishi, viwakilishi na vitenzi vinapatana na nomino.' },
+              { name: '10.4.1 Vinyume vya Maneno', notes: 'Vinyume ni maneno yenye maana zinazokinzana, kama kubwa/dogo na furaha/huzuni. Chagua kinyume kinachofaa kulingana na muktadha na uhakikishe sentensi inabaki na maana sahihi.' },
+              { name: '11.4.1 Mnyambuliko wa Vitenzi: Kauli ya Kutenda, Kutendea na Kutendwa', notes: 'Mnyambuliko hubadilisha umbo la kitenzi ili kuonyesha uhusiano wa tendo. Kauli ya kutenda huonyesha mtendaji, kutendea huonyesha anayenufaika au mahali pa tendo, na kutendwa huweka mkazo kwa anayepokea tendo.' },
+              { name: '12.4.1 Aina za Sentensi: Sentensi Sahili', notes: 'Sentensi sahili huwa na kishazi huru kimoja kinachotoa wazo kamili. Inaweza kuwa na kiima na kiarifu. Tumia mpangilio sahihi wa maneno na viakifishi mwishoni.' },
+              { name: '13.4.1 Ukanushaji kwa Kuzingatia Nyakati', notes: 'Ukanushaji huonyesha kuwa tendo halifanyiki au halikufanyika. Miundo ya kukanusha hubadilika kulingana na nafsi na wakati. Badilisha sentensi yakinishi kuwa kanushi bila kupoteza maana iliyokusudiwa.' },
+              { name: '14.4.1 Ukubwa wa Nomino', notes: 'Ukubwa wa nomino huonyesha ukubwa au msisitizo na unaweza kuundwa kwa kutumia viambishi vinavyofaa. Chunguza mabadiliko ya umbo na maana, kisha tumia nomino hizo katika sentensi.' },
+              { name: '15.4.1 Usemi Halisi na Usemi wa Taarifa', notes: 'Usemi halisi hurudia maneno ya msemaji kama yalivyosemwa na mara nyingi hutumia alama za kunukuu. Usemi wa taarifa husimulia ujumbe bila kunukuu maneno yote; badilisha viwakilishi na viashiria vya wakati inapohitajika.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'Ni ipi kati ya hizi ni nomino ya dhahania?', options: ['Meza', 'Ujasiri', 'Mwanafunzi', 'Mti'], answer: 1, why: 'Ujasiri ni hali au sifa isiyoweza kushikwa kwa mkono, kwa hiyo ni nomino ya dhahania.' },
+            { type: 'mcq', q: 'Kusoma kwa mapana kunalenga hasa nini?', options: ['Kukariri kila sentensi', 'Kupata maarifa na burudani kupitia matini mbalimbali', 'Kusoma neno moja pekee', 'Kuandika bila kusoma'], answer: 1, why: 'Kusoma kwa mapana humwezesha msomaji kupata maarifa na burudani kwa kusoma matini mbalimbali.' },
+            { type: 'mcq', q: 'Ni alama ipi huwekwa mwishoni mwa sentensi arifu?', options: ['Alama ya kuuliza', 'Kikomo', 'Mabano', 'Alama ya mshangao kila mara'], answer: 1, why: 'Kikomo huonyesha mwisho wa sentensi arifu.' },
+            { type: 'short', q: 'Taja tofauti mbili kati ya fasihi simulizi na fasihi andishi.', answer: 'Fasihi simulizi huwasilishwa kwa njia ya mdomo na inaweza kuambatana na vitendo au ishara; fasihi andishi huwasilishwa kwa maandishi na huhifadhiwa katika maandishi.', marking: 'Zingatia tofauti mbili zilizoelezwa kwa usahihi.' },
+            { type: 'short', q: 'Eleza hatua nne za kuandika insha bora.', answer: 'Kupanga mawazo, kuandika rasimu, kupitia na kurekebisha mawazo, kusahihisha sarufi/tahajia na kuandika nakala safi.', marking: 'Toa alama kwa hatua nne sahihi.' },
+            { type: 'short', q: 'Tunga sentensi moja ukitumia nomino ya wingi na nyingine ukitumia kitenzi kishirikishi.', answer: 'Mfano: Maji yamechemka. / Juma ni mwanafunzi. Majibu mengine sahihi yakubalike.', marking: 'Alama moja kwa kila sentensi sahihi na matumizi sahihi ya kipengele lengwa.' }
+          ]
+        },
+        'Mathematics': {
+          summary: 'Grade 7 Mathematics develops number sense, algebraic reasoning, measurement, geometry, data handling and probability. The notes follow the strands and sub-strands in the KICD Grade 7 Mathematics design.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/09/GRADE-7-MATHEMTICS.pdf',
+          strands: [
+            { name: '1.0 Numbers', subs: [
+              { name: '1.1 Whole Numbers', notes: 'Whole numbers are 0 and the positive counting numbers. Use place value to read, write, compare and order large numbers. Apply the four operations carefully and use estimation to check whether an answer is reasonable.' },
+              { name: '1.2 Factors', notes: 'A factor divides a number exactly without leaving a remainder. Multiples are obtained by multiplying a number by whole numbers. Prime numbers have exactly two factors; composite numbers have more than two. Use factor pairs and divisibility tests to solve problems.' },
+              { name: '1.3 Fractions', notes: 'A fraction represents part of a whole or a quotient. The numerator is above the fraction bar and the denominator below it. Find equivalent fractions, simplify by dividing by a common factor, compare fractions and perform operations using common denominators where needed.' },
+              { name: '1.4 Decimals', notes: 'Decimals represent parts of a whole using place values such as tenths, hundredths and thousandths. Compare decimals by aligning place values, and add, subtract, multiply or divide carefully. Convert between common fractions and decimals when appropriate.' },
+              { name: '1.5 Squares and Square Roots', notes: 'The square of a number is the number multiplied by itself; for example, 6² = 36. A square root is a number that produces the given value when squared; √36 = 6. Recognise perfect squares and use estimation to check roots.' }
+            ]},
+            { name: '2.0 Algebra', subs: [
+              { name: '2.1 Algebraic Expressions', notes: 'An algebraic expression combines numbers, variables and operation signs. A variable represents a number whose value may change. Identify terms, coefficients and constants, substitute given values and simplify by collecting like terms.' },
+              { name: '2.2 Linear Equations', notes: 'A linear equation states that two expressions are equal and contains a variable of degree one. Solve by performing the same operation on both sides to isolate the variable. Check a solution by substituting it into the original equation.' },
+              { name: '2.3 Linear Inequalities', notes: 'An inequality compares quantities using symbols such as less than, greater than, less than or equal to, and greater than or equal to. Solve simple inequalities while keeping both sides balanced; reverse the inequality sign when multiplying or dividing by a negative number.' }
+            ]},
+            { name: '3.0 Measurements', subs: [
+              { name: '3.1 Pythagorean Relationship', notes: 'In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a² + b² = c². Identify the hypotenuse opposite the right angle and use the relationship to find an unknown side.' },
+              { name: '3.2 Length', notes: 'Length measures distance from one point to another. Common metric units include millimetres, centimetres, metres and kilometres. Convert units using powers of ten and choose a suitable unit for each measurement.' },
+              { name: '3.3 Area', notes: 'Area measures the surface covered by a two-dimensional shape and is expressed in square units. For rectangles, area = length × width; for triangles, area = ½ × base × perpendicular height. Convert units before comparing areas.' },
+              { name: '3.4 Volume and Capacity', notes: 'Volume measures the space occupied by a solid and is expressed in cubic units. The volume of a cuboid is length × width × height. Capacity measures how much a container can hold and is commonly expressed in litres or millilitres.' },
+              { name: '3.5 Time, Distance and Speed', notes: 'Speed describes distance travelled per unit of time. Use speed = distance ÷ time, distance = speed × time and time = distance ÷ speed. Convert units consistently before calculating and include units in the answer.' },
+              { name: '3.6 Temperature', notes: 'Temperature indicates how hot or cold something is. It is commonly measured in degrees Celsius (°C). Read scales carefully, compare temperatures and interpret changes as increases or decreases.' },
+              { name: '3.7 Money', notes: 'Money is used to price goods and services and to make payments. Work with Kenyan shillings and cents, calculate totals and change, compare prices and prepare simple budgets. Check calculations and distinguish needs from wants.' }
+            ]},
+            { name: '4.0 Geometry', subs: [
+              { name: '4.1 Angles', notes: 'An angle is formed when two rays meet at a common endpoint called the vertex. Angles are measured in degrees. Recognise acute, right, obtuse, straight and reflex angles, and use facts about angles on a straight line, around a point and in triangles.' },
+              { name: '4.2 Geometrical Constructions', notes: 'Geometrical constructions use mathematical instruments and accurate steps to create shapes and angles. Use a ruler, compass and protractor carefully, keep construction arcs visible and label the required points.' }
+            ]},
+            { name: '5.0 Data Handling and Probability', subs: [
+              { name: '5.1 Data Handling', notes: 'Data are facts or measurements collected to answer a question. Collect relevant information, organise it in frequency tables and represent it using suitable charts or graphs. Read scales accurately and describe patterns without changing the data.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'What is the value of 7²?', options: ['14', '21', '49', '77'], answer: 2, why: '7² means 7 multiplied by 7, which equals 49.' },
+            { type: 'mcq', q: 'Which number is a factor of 24?', options: ['5', '7', '8', '11'], answer: 2, why: '24 ÷ 8 = 3 with no remainder, so 8 is a factor of 24.' },
+            { type: 'mcq', q: 'A rectangle is 8 cm long and 5 cm wide. What is its area?', options: ['13 cm²', '26 cm²', '40 cm²', '80 cm²'], answer: 2, why: 'Area = length × width = 8 × 5 = 40 cm².' },
+            { type: 'short', q: 'Solve the equation 3x + 5 = 20. Show your working.', answer: '3x + 5 = 20; subtract 5 from both sides: 3x = 15; divide by 3: x = 5.', marking: 'Award marks for subtracting 5, dividing by 3 and obtaining x = 5.' },
+            { type: 'short', q: 'A learner travels 120 km in 3 hours. Calculate the average speed.', answer: 'Speed = distance ÷ time = 120 ÷ 3 = 40 km/h.', marking: 'Award marks for the correct formula, substitution and answer with units.' },
+            { type: 'short', q: 'State two ways of presenting collected data.', answer: 'Examples include frequency tables, bar graphs, pictograms, line graphs and pie charts.', marking: 'Award one mark for each valid method.' }
+          ]
+        },
+        'English': {
+          summary: 'Grade 7 English develops listening, speaking, reading, grammar and writing through themes from everyday life, Kenyan society and literature. These original learner notes follow the strand and sub-strand sequence in the revised 2024 KICD design.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/English-Grade-7-Design-Formatted-April-2024.pdf',
+          strands: [
+            { name: '1.0 Listening and Speaking', subs: [
+              { name: '1.1.1 Oral skills – polite language', notes: 'Polite language shows respect during introductions and conversations. Use greetings, suitable titles, courteous requests and expressions such as please, thank you and excuse me. Adapt your language to the setting.' },
+              { name: '2.1.1 Oral presentations – oral narratives', notes: 'An oral narrative is a story told to an audience. Organise events clearly and use expressive voice, gestures, facial expression and suitable pace to maintain interest.' },
+              { name: '3.1.1 Listening for the main idea', notes: 'The main idea is the central message of a spoken text. Listen for repeated ideas, key words and the speaker’s purpose; distinguish the message from supporting details.' },
+              { name: '4.1.1 Selective listening', notes: 'Selective listening means listening for particular information such as names, places, dates or instructions. Identify the task, focus on the required details and record them accurately.' },
+              { name: '5.1.1 Sounds and word stress', notes: 'Word stress is the emphasis placed on one syllable in a word. Correct pronunciation and stress help listeners understand meaning. Practise by listening to clear models and repeating words.' },
+              { name: '6.1.1 Conversational skills', notes: 'Good conversations involve turn-taking, attentive listening, relevant responses and respectful disagreement. Speak clearly, avoid interrupting and use suitable expressions when accepting or refusing suggestions.' },
+              { name: '7.1.1 Listening for details', notes: 'Details include facts, figures, names, descriptions and examples supporting a spoken message. Listen carefully, note important points and check that your notes match what was said.' },
+              { name: '8.1.1 Explanatory narratives', notes: 'An explanatory narrative is a story that explains how or why something happens. Follow the sequence, identify characters and causes, and explain the lesson or information communicated.' },
+              { name: '9.1.1 Consonant and vowel sounds', notes: 'Vowel sounds are produced without significant blockage of airflow; consonants involve some narrowing or closure in the vocal tract. Practise distinguishing sounds by listening and repeating words.' },
+              { name: '10.1.1 Delivering speeches', notes: 'A speech communicates ideas to an audience. Prepare an introduction, organised points and a conclusion; use suitable volume, pace, eye contact and respectful body language.' },
+              { name: '11.1.1 Interviews', notes: 'An interview is a structured conversation used to obtain information. Prepare relevant questions, listen without interrupting, ask follow-up questions politely and record answers accurately.' },
+              { name: '12.1.1 Views and opinions', notes: 'An opinion expresses what someone thinks about an issue. State your position clearly, support it with reasons or evidence, listen to other perspectives and disagree respectfully.' },
+              { name: '13.1.1 Extensive listening', notes: 'Extensive listening involves listening to longer spoken texts for enjoyment and general understanding. Choose suitable audio material, listen regularly and reflect on new vocabulary.' },
+              { name: '14.1.1 Sounds and intonation', notes: 'Intonation is the rise and fall of the voice during speech. It can show whether a speaker is asking, stating, emphasising or expressing emotion. Practise natural intonation.' },
+              { name: '15.1.1 Events within the classroom', notes: 'An oral report presents information about an event or activity. Organise facts logically, distinguish facts from opinions, speak audibly and answer questions accurately.' }
+            ]},
+            { name: '2.0 Reading 1', subs: [
+              { name: '1.2.1 Extensive reading – independent reading', notes: 'Independent reading means choosing and reading suitable materials for information and enjoyment. Set a reading goal, select an appropriate text, read consistently and record what you learn.' },
+              { name: '2.2.1 Simple poems', notes: 'A poem uses carefully chosen words, sound and structure to communicate ideas or feelings. Read aloud with attention to rhythm and expression, identify its subject and explain its meaning.' },
+              { name: '3.2.1 Information and meaning', notes: 'Readers obtain information by identifying facts, key words and relationships between ideas. Use headings, captions and context to understand a text and distinguish stated information from conclusions.' },
+              { name: '4.2.1 Intensive reading', notes: 'Intensive reading is close reading for detailed understanding. Read carefully, identify unfamiliar vocabulary, examine how ideas are organised and answer questions using textual evidence.' },
+              { name: '5.2.1 Synonyms and antonyms', notes: 'A synonym has a similar meaning to another word, while an antonym has an opposite meaning. Use context and a dictionary to choose words that fit a sentence.' },
+              { name: '6.2.1 Reading fluency', notes: 'Reading fluency combines accuracy, appropriate pace and expression. Practise suitable passages, observe punctuation and correct errors while maintaining understanding.' },
+              { name: '7.2.1 Independent reading – visuals', notes: 'Visual texts include pictures, diagrams, signs, charts and posters. Examine titles, labels, symbols, layout and captions, then explain the information communicated.' },
+              { name: '8.2.1 Main idea from supporting details', notes: 'The main idea is the most important point in a passage. Supporting details explain it. Identify repeated concepts and ask which idea the other details develop.' },
+              { name: '9.2.1 Grade-appropriate fiction materials', notes: 'Fiction is imaginative writing that may include invented characters and events. Follow the plot, identify setting and characters, and connect events to themes or experiences.' },
+              { name: '10.2.1 Study skills – note making', notes: 'Note making records essential ideas in a shorter, organised form. Use headings, keywords or brief phrases; avoid copying whole paragraphs and preserve the original meaning.' },
+              { name: '11.2.1 Non-fiction materials', notes: 'Non-fiction texts present information about real people, events or subjects. Check headings, evidence, dates and sources; identify the purpose and separate factual claims from opinions.' },
+              { name: '12.2.1 Reading comprehension', notes: 'Comprehension means understanding and interpreting a text. Answer literal questions from stated facts, infer meaning from clues and support interpretations with relevant details.' },
+              { name: '13.2.1 Comprehension strategies', notes: 'Useful strategies include predicting from titles, asking questions, clarifying unfamiliar words, visualising ideas and summarising sections. Check whether each strategy improves understanding.' },
+              { name: '14.2.1 Study skills – summary', notes: 'A summary gives the central ideas briefly and accurately. Identify important points, omit minor examples and repetition, use your own words and keep the original meaning.' },
+              { name: '15.2.1 Reading fluency', notes: 'Fluent reading is accurate, smooth and expressive while maintaining comprehension. Practise at a comfortable pace, pause at punctuation and explain the passage after reading.' }
+            ]},
+            { name: '3.0 Grammar', subs: [
+              { name: '1.3.1 Word classes – nouns', notes: 'A noun names a person, place, animal, object or idea. Common nouns name general items, proper nouns name specific ones, concrete nouns can be sensed and abstract nouns name ideas or qualities.' },
+              { name: '2.3.1 Word classes – nouns', notes: 'Nouns may be singular or plural and perform different roles in sentences. Form regular plurals with suitable endings, learn irregular forms and capitalise proper nouns.' },
+              { name: '3.3.1 Verbs and tense – regular and irregular verbs', notes: 'A verb expresses an action, occurrence or state. Regular verbs generally form the past tense with -ed, while irregular verbs change differently, such as go/went. Use the correct form.' },
+              { name: '4.3.1 Verbs and tense – simple present and past', notes: 'The simple present describes habits, facts and regular events. The simple past describes completed events. Match verb forms to the time and maintain tense consistency.' },
+              { name: '5.3.1 Comparative and superlative adjectives', notes: 'Adjectives describe nouns. Comparative forms compare two items, while superlative forms identify the highest or lowest degree in a group, for example taller/tallest.' },
+              { name: '6.3.1 Adverbs', notes: 'Adverbs modify verbs, adjectives or other adverbs. They can describe how, when, where or how often something happens. Place them carefully so the meaning is clear.' },
+              { name: '7.3.1 Personal and possessive pronouns', notes: 'Personal pronouns replace nouns, for example I, you, he, she, it, we and they. Possessive pronouns show ownership, such as mine, yours, hers, ours and theirs.' },
+              { name: '8.3.1 Simple prepositions', notes: 'Prepositions show relationships such as place, time, direction or position. Examples include in, on, under, beside, at and between. Choose one that expresses the intended relationship.' },
+              { name: '9.3.1 Conjunctions', notes: 'Conjunctions join words, phrases or clauses. Coordinating conjunctions such as and, but and or join equal units; because and although introduce dependent ideas.' },
+              { name: '10.3.1 Determiners', notes: 'Determiners come before nouns to clarify reference or quantity. Examples include a, an, the, this, those, some, many and each. Select one that fits the noun and meaning.' },
+              { name: '11.3.1 Formation of adjectives', notes: 'Adjectives can be formed from other words using prefixes and suffixes. For example, care becomes careful and hope becomes hopeful. Check spelling and meaning.' },
+              { name: '12.3.1 Phrasal verbs', notes: 'A phrasal verb combines a verb with an adverb or preposition and often has a special meaning, such as look after. Learn phrasal verbs in context.' },
+              { name: '13.3.1 Simple sentences', notes: 'A simple sentence contains one independent clause and expresses a complete thought. It usually has a subject and predicate. Begin with a capital and end with punctuation.' },
+              { name: '14.3.1 Subject–verb agreement', notes: 'The verb must agree with its subject in number and person. A singular subject normally takes a singular verb, while a plural subject takes a plural verb.' },
+              { name: '15.3.1 Affirmative and negative sentences', notes: 'An affirmative sentence states that something is so; a negative sentence expresses denial or absence. Use helping verbs and not correctly, for example “She is not ready”.' }
+            ]},
+            { name: '4.0 Reading 2', subs: [
+              { name: '1.4.1 Intensive reading – trickster narrative', notes: 'A trickster narrative features a character who uses cleverness, deception or humour to achieve an aim. Follow events, identify the trick and discuss consequences and lessons.' },
+              { name: '2.4.1 Class reader – previewing a text', notes: 'Preview a class reader by examining its title, cover, blurb, chapter headings and illustrations. Use these clues to predict the subject and prepare questions.' },
+              { name: '3.4.1 Reading poetry', notes: 'When reading poetry, consider the speaker, subject, mood, sound patterns and choice of words. Read more than once and support interpretations with details from the poem.' },
+              { name: '4.4.1 Class reader – main characters', notes: 'Main characters are central to a story. Identify their roles, goals and relationships, and explain how their decisions influence events.' },
+              { name: '5.4.1 Intensive reading – oral narratives', notes: 'Oral narratives are stories shared through spoken performance. Examine the sequence, characters, repetition, audience interaction and lesson conveyed.' },
+              { name: '6.4.1 Oral literature – songs', notes: 'Songs are oral literature used for celebration, instruction, work, worship and community expression. Discuss their purpose, occasion, message and cultural significance respectfully.' },
+              { name: '7.4.1 Class reader – characters', notes: 'Character study considers what a character says, does and thinks and how others respond. Use these clues to describe traits and explain character development.' },
+              { name: '8.4.1 Intensive reading – poetry', notes: 'Close reading of poetry involves examining imagery, repetition, rhythm, sound and word choice. Explain how these features contribute to meaning and mood.' },
+              { name: '9.4.1 Class reader – sequence of events', notes: 'The sequence of events is the order in which story events occur. Identify the beginning, developments, turning point and ending; use sequence words when retelling.' },
+              { name: '10.4.1 Character traits – monster narratives', notes: 'Character traits are qualities shown through actions, speech and choices. Distinguish appearance from behaviour and support descriptions with evidence from the story.' },
+              { name: '11.4.1 Intensive reading – dilemma narratives', notes: 'A dilemma narrative presents a difficult choice between competing options. Identify the problem, possible choices, consequences and reasons for a decision.' },
+              { name: '12.4.1 Reading for the main idea', notes: 'To find the main idea, consider the title, topic sentences and repeated points. Explain the central message in one clear sentence and select supporting details.' },
+              { name: '13.4.1 Praise songs – purpose and occasion', notes: 'Praise songs celebrate or honour a person, group or achievement. Identify who is praised, the qualities celebrated, the occasion and performance features.' },
+              { name: '14.4.1 Features of style – identification and use', notes: 'Style refers to choices such as vocabulary, imagery, repetition, sentence patterns and tone. Identify a feature and explain its effect on the audience.' },
+              { name: '15.4.1 Poetry', notes: 'Poetry communicates experiences and ideas through concentrated language, sound and structure. Consider the speaker, theme, mood, imagery and form, and support interpretations with evidence.' }
+            ]},
+            { name: '5.0 Writing', subs: [
+              { name: '1.5.1 Handwriting – legibility', notes: 'Legible handwriting is clear and easy to read. Form letters consistently, leave suitable spaces, maintain alignment and write at a steady pace.' },
+              { name: '2.5.1 Punctuation marks', notes: 'Punctuation guides written meaning. Use full stops for statements, commas to separate items or clauses, question marks for direct questions, apostrophes for possession or contractions and quotation marks for direct speech.' },
+              { name: '3.5.1 Narrative paragraphs', notes: 'A narrative paragraph tells part of a story. Establish who or what is involved, describe an event in logical order and use time connectives and details.' },
+              { name: '4.5.1 Paragraphing using examples', notes: 'A paragraph develops one main idea. Begin with a topic sentence, add relevant supporting sentences or examples and use a concluding sentence or transition.' },
+              { name: '5.5.1 Friendly letter', notes: 'A friendly letter is informal communication to someone familiar. Include a date, suitable greeting, clear message, courteous closing and writer’s name.' },
+              { name: '6.5.1 Commonly misspelt words', notes: 'Correct spelling improves clarity. Keep a list of difficult words, notice spelling patterns, use a dictionary and proofread written work carefully.' },
+              { name: '7.5.1 The writing process – narrative composition', notes: 'Narrative writing follows a process: plan characters, setting and plot; draft events in order; revise meaning and organisation; edit grammar and spelling; then produce a final copy.' },
+              { name: '8.5.1 Composition – self-assessment', notes: 'Self-assessment means reviewing your writing against clear criteria. Check whether the task is answered, ideas are organised and spelling, punctuation and grammar are accurate.' },
+              { name: '9.5.1 Narrative composition', notes: 'A narrative composition tells a coherent story. Include a setting, characters, a problem or event, connected developments and a satisfying ending.' },
+              { name: '10.5.1 Packing and shopping lists', notes: 'Lists present items in a practical order. Use a heading, one item per line and quantities where necessary. Group related items and check the list against the task.' },
+              { name: '11.5.1 Spelling antonyms, synonyms and numbers', notes: 'Spell vocabulary accurately when using words with similar or opposite meanings and when writing numbers. Check word choice in context and use consistent number conventions.' },
+              { name: '12.5.1 Writing process – dialogues', notes: 'A dialogue is a written conversation between speakers. Identify speakers, give each a new line, use suitable speech punctuation and make each contribution natural and relevant.' },
+              { name: '13.5.1 Narrative composition', notes: 'Improve a narrative by varying sentence openings, using precise verbs and sensory details, maintaining a consistent point of view and checking logical sequence.' },
+              { name: '14.5.1 Descriptive writing', notes: 'Descriptive writing creates a clear picture of a person, place, object or experience. Organise details logically and use precise vocabulary and sensory language.' },
+              { name: '15.5.1 Functional writing – notices and posters', notes: 'A notice or poster communicates information quickly. Include a clear heading, essential details such as what, when and where, concise wording and readable layout.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'Which expression is most suitable when politely requesting help from a teacher?', options: ['Give me that now.', 'Please, may you help me?', 'You must help me.', 'Move aside.'], answer: 1, why: 'A courteous request uses respectful language such as please and an appropriate question form.' },
+            { type: 'mcq', q: 'What is the main purpose of note making?', options: ['Copying every sentence', 'Recording key ideas briefly', 'Changing the writer’s message', 'Writing unrelated opinions'], answer: 1, why: 'Good notes select and organise essential information in a shorter form while preserving meaning.' },
+            { type: 'mcq', q: 'Choose the correct verb: “The learners ___ reading every evening.”', options: ['is', 'am', 'are', 'was'], answer: 2, why: 'The plural subject learners agrees with are.' },
+            { type: 'short', q: 'State three features of an effective oral presentation.', answer: 'Any three: clear organisation, audible voice, suitable pace, eye contact, expressive delivery, relevant content and respectful audience engagement.', marking: 'Award one mark for each valid feature, up to three marks.' },
+            { type: 'short', q: 'Explain the difference between a synonym and an antonym and give one example of each.', answer: 'A synonym has a similar meaning, for example happy/joyful. An antonym has an opposite meaning, for example happy/sad.', marking: 'Award marks for both correct definitions and suitable examples.' },
+            { type: 'short', q: 'Outline four stages in the writing process.', answer: 'Planning, drafting, revising, editing and producing the final copy.', marking: 'Award marks for any four correctly identified stages.' }
+          ]
+        },
+        'Islamic Religious Education (IRE)': {
+          summary: 'Grade 7 Islamic Religious Education introduces learners to the Qur’an, Hadith, faith, worship, moral values, social relations and Islamic heritage. These original notes follow the revised 2024 KICD design and are presented respectfully for learning.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/Islamic-Religious-Education-Grade-7-Design-Formatted-April-2024.pdf',
+          strands: [
+            { name: '1.0 Qur’an', subs: [
+              { name: '1.1 Ulumul Qur’an', notes: 'Ulumul Qur’an is the study of knowledge about the Qur’an, including its revelation, preservation and guidance. Learners explore why it was revealed in stages and how Muslims use it as a source of guidance in daily life.' },
+              { name: '1.2 Selected Chapters (Surah)', notes: 'The Grade 7 design includes Surah Ad-Dhuha and Surah Al-Balad. Study their meanings and lessons, including gratitude, compassion, care for people in need, humility and responsible conduct.' }
+            ]},
+            { name: '2.0 Hadith', subs: [
+              { name: '2.1 Ulumul Hadith', notes: 'Ulumul Hadith is the study of the science of Hadith. A Hadith may report the Prophet’s words, actions, approvals or characteristics. Learners examine its forms, components, types and importance as a source of Islamic guidance.' },
+              { name: '2.2 Selected Hadith', notes: 'The selected Hadith address intention and choice of friends. Learners consider how sincere intentions influence actions and how good companionship can encourage positive character, responsible choices and beneficial behaviour.' }
+            ]},
+            { name: '3.0 Pillars of Iman', subs: [
+              { name: '3.1 Significance of Tawheed', notes: 'Tawheed is the belief in the oneness of Allah. It is central to Islamic faith and guides worship, trust, gratitude and a believer’s relationship with the Creator and other people.' },
+              { name: '3.2 Shirk', notes: 'Shirk refers to associating partners with Allah, which Islamic teaching regards as contrary to Tawheed. Learners study its meaning and significance in understanding the foundation of Islamic belief.' }
+            ]},
+            { name: '4.0 Devotional Acts', subs: [
+              { name: '4.1 Swalah', notes: 'Swalah is the prescribed Muslim prayer. Learners study its importance, conditions, cleanliness, times and orderly performance, and understand how regular prayer nurtures discipline, gratitude and remembrance of Allah.' },
+              { name: '4.2 Zakat', notes: 'Zakat is an obligatory act of giving prescribed charity to eligible beneficiaries. It teaches generosity, social responsibility and care for people in need, while helping strengthen solidarity in the community.' },
+              { name: '4.3 Saum', notes: 'Saum is fasting, especially during the month of Ramadhan. It nurtures self-discipline, patience, gratitude and empathy for people experiencing hardship.' }
+            ]},
+            { name: '5.0 Akhlaq (Moral Teachings)', subs: [
+              { name: '5.1 Dimensions of Morality in Islam', notes: 'Akhlaq concerns moral conduct and good character. Islamic morality guides a person’s relationship with Allah, oneself, other people and the environment.' },
+              { name: '5.2 Virtues in Islam', notes: 'Virtues include honesty, kindness, patience, humility, respect, justice and generosity. Learners consider how these values can be practised at home, at school and in the community.' },
+              { name: '5.3 Prohibitions in Islam', notes: 'Islamic teachings prohibit conduct that causes harm or injustice. Learners examine why harmful actions are discouraged and how avoiding them protects personal well-being and the rights of others.' }
+            ]},
+            { name: '6.0 Muamalat (Social Relations)', subs: [
+              { name: '6.1 Marriage', notes: 'In Islamic teaching, marriage is a lawful commitment involving rights, responsibilities, mutual respect and care. Learners explore the importance of family relationships and respectful conduct.' },
+              { name: '6.2 Trade and Finance in Islam', notes: 'Islamic guidance on trade and finance emphasises honesty, fairness, consent, keeping agreements and avoiding exploitation. Responsible transactions build trust and protect the rights of all parties.' },
+              { name: '6.3 Contemporary Issues', notes: 'Contemporary issues require Muslims to apply ethical principles to changing social situations. Learners discuss responsible decision-making, respect for others and seeking reliable guidance when facing new challenges.' }
+            ]},
+            { name: '7.0 Islamic Heritage and Civilisation', subs: [
+              { name: '7.1 Reforms Introduced by Prophet Muhammad (S.A.W.)', notes: 'The teachings and leadership of Prophet Muhammad are studied for their influence on social justice, compassion, education, family life and community responsibility. Learners identify lessons that support peaceful coexistence.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'What is the central teaching of Tawheed?', options: ['Belief in many gods', 'The oneness of Allah', 'Rejecting all acts of worship', 'Avoiding kindness'], answer: 1, why: 'Tawheed is the Islamic belief in the oneness of Allah.' },
+            { type: 'mcq', q: 'Which value is encouraged by Zakat?', options: ['Selfishness', 'Generosity and social responsibility', 'Dishonesty', 'Wastefulness'], answer: 1, why: 'Zakat supports eligible beneficiaries and nurtures generosity and care for others.' },
+            { type: 'short', q: 'State two lessons Muslims learn from the selected Hadith on intention and choice of friends.', answer: 'Actions should be guided by sincere intentions; choose companions who encourage good conduct and positive values.', marking: 'Award one mark for each relevant lesson.' },
+            { type: 'short', q: 'Give three virtues encouraged in Islamic moral teachings.', answer: 'Examples include honesty, patience, humility, kindness, respect, justice and generosity.', marking: 'Award one mark for each valid virtue, up to three.' }
+          ]
+        },
+        'Hindu Religious Education (HRE)': {
+          summary: 'Grade 7 Hindu Religious Education introduces learners to manifestations of Paramatma, scriptures, Dharma, religious practices, Yog and rites of passage. The notes encourage self-inquiry, compassion, respect and peaceful coexistence.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/Hindu-Religious-Education-Grade-7-Design-Formatted-April-2024.pdf',
+          strands: [
+            { name: '1.0 Manifestations of Paramatma', subs: [
+              { name: '1.1 Enlightened Beings', notes: 'The design explores selected stories about enlightened beings from Hindu, Jain, Buddhist and Sikh traditions. Learners identify values such as compassion, humility, courage, service and respect for living things, and consider how these values can uplift society.' }
+            ]},
+            { name: '2.0 Scriptures', subs: [
+              { name: '2.1 Scriptural Texts', notes: 'Selected scriptural texts from different faith traditions communicate guidance on peace and harmony. Learners compare their messages and consider how values such as kindness, truthfulness and respect can be applied in daily life.' }
+            ]},
+            { name: '3.0 Principles of Dharma', subs: [
+              { name: '3.1 Fundamental Principles', notes: 'Dharma refers to principles and duties that guide righteous living. The Grade 7 design highlights principles including compassion, hard work, non-violence, non-stealing and humility. Practising these values supports personal growth and social harmony.' }
+            ]},
+            { name: '4.0 Religious Practices', subs: [
+              { name: '4.1 Buddhist Practices', notes: 'Learners explore selected Buddhist practices and their significance, including reflection, compassion and mindful conduct. Discuss religious practices respectfully and recognise their role in the lives of adherents.' },
+              { name: '4.2 Places of Worship', notes: 'Places of worship provide settings for prayer, reflection, learning and community activities. Learners identify features and purposes of selected places of worship and practise respect when learning about different traditions.' }
+            ]},
+            { name: '5.0 Yog', subs: [
+              { name: '5.1 Concepts of Yog', notes: 'Yog is a discipline associated with the integration and development of body, mind and inner awareness. Learners explore its purpose and values, including self-discipline, concentration and balanced living.' },
+              { name: '5.2 Path of Devotion (Bhakti Yog)', notes: 'Bhakti Yog is the path of devotion and loving dedication to the divine. Learners consider how devotion may be expressed through prayer, reflection, service and ethical conduct.' }
+            ]},
+            { name: '6.0 Rites of Passage (Sanskaars)', subs: [
+              { name: '6.1 Religious Ceremonies', notes: 'Sanskaars are religious rites or ceremonies marking important stages and responsibilities in life. Learners explore their significance in preserving identity, values, family bonds and cultural heritage.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'Which principle of Dharma means compassion?', options: ['Pranidaya', 'Asteya', 'Ahimsa', 'Nimrata'], answer: 0, why: 'Pranidaya refers to compassion and care for living beings.' },
+            { type: 'mcq', q: 'Bhakti Yog is commonly described as the path of what?', options: ['Trade', 'Devotion', 'Competition', 'Travel'], answer: 1, why: 'Bhakti Yog is the path of devotion.' },
+            { type: 'short', q: 'State three values learners may draw from stories of enlightened beings.', answer: 'Examples include compassion, humility, courage, service, kindness and respect for living things.', marking: 'Award one mark for each valid value, up to three.' },
+            { type: 'short', q: 'Explain two ways religious teachings can promote peaceful coexistence.', answer: 'They encourage respect for others, compassion, non-violence, honesty, service and understanding of different beliefs.', marking: 'Award marks for two clearly explained ways.' }
+          ]
+        },
+        'Christian Religious Education (CRE)': {
+          summary: 'Grade 7 Christian Religious Education introduces learners to Christian beliefs, the Bible, the life of Jesus, the church and responsible Christian living. The notes encourage respect, stewardship, sound values and thoughtful decisions.',
+          source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/CRE-Grade-7-Design-Formatted-April-2024.pdf',
+          strands: [
+            { name: '1.0 Overview of Christian Religious Education', subs: [
+              { name: '1.1 Importance of Studying Christian Religious Education', notes: 'Christian Religious Education helps learners explore Christian beliefs and values and consider how these can guide everyday choices. It encourages respect, responsibility, honesty, care for others and peaceful relationships.' }
+            ]},
+            { name: '2.0 Creation', subs: [
+              { name: '2.1 Accounts of Creation', notes: 'The book of Genesis presents two accounts of creation. Learners study what each account teaches about God, human beings and the natural world, and identify similarities and differences. The accounts encourage gratitude and responsible care for the environment.' },
+              { name: '2.2 Responsibility over Animals, Fish and Birds', notes: 'Stewardship means caring responsibly for what has been entrusted to people. People can care for animals, fish and birds by protecting habitats, providing appropriate care for domestic animals and avoiding actions that harm wildlife.' },
+              { name: '2.3 Responsibility over Plants', notes: 'Plants provide food, materials, shade, habitats and other benefits. Responsible care includes planting suitable trees and crops, protecting vegetation, avoiding unnecessary destruction and using plant resources wisely.' },
+              { name: '2.4 Use of Natural Resources', notes: 'Natural resources include water, soil, forests, minerals and wildlife. They support human life and economic activity, but careless use can cause pollution, depletion and environmental damage. Responsible use involves conservation and reducing waste.' }
+            ]},
+            { name: '3.0 The Bible', subs: [
+              { name: '3.1 Functions of the Bible', notes: 'The Bible is a central source of Christian teaching. Christians use it for worship, guidance, learning, encouragement and reflection on faith and conduct. Biblical teachings encourage values such as love, justice, forgiveness and responsibility.' },
+              { name: '3.2 Divisions of the Bible', notes: 'The Bible is divided into the Old Testament and the New Testament. The Old Testament contains writings about creation, the history of the people of Israel, wisdom and prophetic messages. The New Testament focuses on Jesus Christ, the early church and Christian teaching.' },
+              { name: '3.3 Bible Translation', notes: 'Bible translation makes its message available in different languages. Translation helps people understand and discuss scripture in languages they know. Learners can appreciate the work involved and read carefully because wording may differ between versions.' },
+              { name: '3.4 Leadership in the Bible: Moses', notes: 'Moses is presented in the Bible as a leader who guided the Israelites. His story highlights courage, obedience, patience, service and perseverance. Good leadership involves listening, making responsible decisions and working for the well-being of others.' }
+            ]},
+            { name: '4.0 The Early Life of Jesus Christ', subs: [
+              { name: '4.1 Background to the Birth of Jesus Christ', notes: 'The Gospel accounts describe the historical and religious setting surrounding the birth of Jesus. Learners consider the people and events connected with the birth narratives and how these accounts introduce Jesus’ role in Christian belief.' },
+              { name: '4.2 The Birth and Childhood of Jesus Christ', notes: 'The Gospel accounts describe Jesus’ birth and aspects of his childhood, including his family and growth. These accounts help learners explore humility, obedience, family care and respect for others.' }
+            ]},
+            { name: '5.0 The Church in Action', subs: [
+              { name: '5.1 Selected Forms of Worship', notes: 'Worship is a way Christians express faith and devotion. Forms of worship may include prayer, singing, reading scripture, giving, fellowship and participation in church services. Practices differ among Christian traditions, and learners should discuss them respectfully.' },
+              { name: '5.2 Role of the Church in Education and Health', notes: 'Churches and faith-based organisations have contributed to education and health services through schools, hospitals, clinics, outreach and community support. These activities can improve access to learning and care, while encouraging service to others.' }
+            ]},
+            { name: '6.0 Christian Living Today', subs: [
+              { name: '6.1 Human Sexuality', notes: 'Human sexuality is part of human development and identity. Christian teaching commonly emphasises human dignity, respect, personal responsibility, healthy boundaries and care for oneself and others. Learners should seek accurate, age-appropriate information and guidance from trusted adults and qualified educators.' },
+              { name: '6.2 Christian Marriage and Family', notes: 'Christian teaching views marriage and family life in terms of commitment, care, faithfulness, mutual respect and responsibility. Families can provide belonging, guidance and support. Different family structures deserve respect.' },
+              { name: '6.3 Alcohol and Substance Use', notes: 'The curriculum considers how alcohol and other harmful substances can affect health, judgement, relationships and learning. Responsible choices include avoiding harmful substances, understanding risks and seeking trusted support.' },
+              { name: '6.4 Gambling', notes: 'The curriculum examines the risks associated with gambling, including financial loss and conflict. Learners should understand these risks and make safe, responsible choices.' },
+              { name: '6.5 Social Media', notes: 'Social media can support communication and learning, but it requires responsible use. Protect personal information, check information before sharing, communicate respectfully, manage screen time and report harmful online interactions to a trusted adult.' }
+            ]}
+          ],
+          questions: [
+            { type: 'mcq', q: 'What does stewardship of creation mainly mean?', options: ['Using every resource without limits', 'Caring responsibly for the natural world', 'Avoiding all contact with nature', 'Allowing pollution to continue'], answer: 1, why: 'Stewardship involves responsible care and wise use of the natural environment.' },
+            { type: 'mcq', q: 'Which two main sections make up the Bible?', options: ['Psalms and Proverbs', 'Old Testament and New Testament', 'Gospels and Acts only', 'Genesis and Revelation only'], answer: 1, why: 'The Bible is organised into the Old Testament and the New Testament.' },
+            { type: 'short', q: 'State two ways learners can demonstrate responsible stewardship of the environment.', answer: 'Examples include planting and caring for trees, conserving water, avoiding littering, protecting animals and using resources wisely.', marking: 'Award marks for any two appropriate actions.' },
+            { type: 'short', q: 'Give two qualities of responsible leadership illustrated by the story of Moses.', answer: 'Examples include courage, patience, perseverance, service, obedience and responsible decision-making.', marking: 'Award marks for any two relevant qualities.' }
+          ]
+        },
         'Creative Arts and Sports': {
           summary: 'Creative Arts and Sports develops creativity, expression, physical coordination, teamwork and appreciation of artistic and sporting activities.',
           source: 'https://kicd.ac.ke/wp-content/uploads/2024/06/FG7-Creative-Arts-Sports-26-6-2024.pdf',
@@ -5134,6 +5701,16 @@
         event.preventDefault();
         event.stopPropagation();
         setCBCLevel(levelTab.dataset.cbcLevel);
+        return;
+      }
+      const pathwayButton = target.closest('[data-cbc-pathway]');
+      if (pathwayButton) {
+        event.preventDefault();
+        event.stopPropagation();
+        cbcActivePathway = pathwayButton.dataset.cbcPathway;
+        cbcActiveArea = '';
+        cbcActiveSubject = '';
+        renderCBCNavigator();
         return;
       }
       const areaButton = target.closest('[data-cbc-area]');
@@ -5176,6 +5753,9 @@
       cbcActiveLevel = level;
       cbcActiveArea = '';
       cbcActiveSubject = '';
+      if (level === 'senior') cbcActivePathway = 'STEM';
+      const pathwaySelector = document.getElementById('cbc-pathway-selector');
+      if (pathwaySelector) pathwaySelector.classList.toggle('hidden', level !== 'senior');
       const select = document.getElementById('cbc-grade-select');
       if (select) {
         select.innerHTML = level === 'junior'
@@ -5197,7 +5777,12 @@
 
     function renderCBCNavigator() {      const areasBox = document.getElementById('cbc-areas-list');
       if (!areasBox) return;
-      const areas = CBC_CATALOGUE[cbcActiveLevel] || [];
+      const pathwayList = document.getElementById('cbc-pathway-list');
+      if (pathwayList && cbcActiveLevel === 'senior') {
+        pathwayList.innerHTML = Object.keys(CBC_SENIOR_PATHWAYS).map(pathway => `
+          <button type="button" data-cbc-pathway="${escapeAttr(pathway)}" aria-pressed="${cbcActivePathway === pathway}" class="rounded-xl border p-3 text-left text-xs font-extrabold transition ${cbcActivePathway === pathway ? 'bg-forest-900 text-white border-forest-900' : 'bg-parchment-50 text-forest-950 border-parchment-200 hover:border-forest-700'}">${escapeHtml(pathway)}<span class="block mt-1 text-[10px] font-medium opacity-75">${CBC_SENIOR_PATHWAYS[pathway].length} subject options listed</span></button>`).join('');
+      }
+      const areas = getCBCVisibleAreas();
       if (!cbcActiveArea || !areas.some(a => a.area === cbcActiveArea)) cbcActiveArea = areas[0]?.area || '';
       areasBox.innerHTML = areas.map((area, i) => `
         <button type="button" data-cbc-area="${escapeAttr(area.area)}" class="w-full text-left p-3 rounded-xl border text-xs font-bold transition ${cbcActiveArea === area.area ? 'bg-forest-900 text-white border-forest-900' : 'bg-parchment-50 text-forest-950 border-parchment-200 hover:border-forest-700'}">
@@ -5209,7 +5794,7 @@
 
     function renderCBCSubjects() {
       const box = document.getElementById('cbc-subjects-list');
-      const area = (CBC_CATALOGUE[cbcActiveLevel] || []).find(a => a.area === cbcActiveArea);
+      const area = getCBCVisibleAreas().find(a => a.area === cbcActiveArea);
       if (!box) return;
       if (!area) { box.innerHTML = '<p class="text-xs text-ink-800/60">Choose an area first.</p>'; return; }
       box.innerHTML = area.subjects.map(subject => `
@@ -5263,7 +5848,7 @@
           <div><span class="text-[10px] font-extrabold uppercase tracking-widest text-amberlit-600">${cbcActiveLevel === 'junior' ? 'Junior School' : 'Senior School'} · Grade ${escapeHtml(grade)}</span>
           <h3 class="font-serif text-2xl sm:text-3xl font-extrabold text-forest-950 mt-1">${escapeHtml(cbcActiveSubject)}</h3>
           <p class="text-xs text-ink-800/65 mt-1">${escapeHtml(cbcActiveArea)}</p></div>
-          <span class="px-3 py-1 rounded-full bg-forest-50 border border-forest-100 text-[10px] font-extrabold text-forest-900">CBC learning content</span>
+          <span class="px-3 py-1 rounded-full bg-forest-50 border border-forest-100 text-[10px] font-extrabold text-forest-900">${gradeData ? 'Grade-specific content · source linked' : starter ? 'Supplementary outline · verify with KICD' : 'Content awaiting verification'}</span>
         </div>
         <section class="mt-5"><h4 class="font-serif text-xl font-bold text-forest-950">Subject overview</h4>
           <p class="text-sm text-ink-800/80 leading-relaxed mt-2">${escapeHtml(starter?.summary || 'This subject supports the knowledge, practical skills, values and competencies described in the CBC curriculum. Grade-specific notes will be added as the subject content is verified.')}</p></section>
@@ -5336,6 +5921,129 @@
     function escapeAttr(str) {
       return escapeHtml(str);
     }
+  </script>
+  <script type="module">
+    import { signup, login, logout, getUser, getSettings, handleAuthCallback, onAuthChange } from "https://esm.sh/@netlify/identity";
+
+    let identityUser = null;
+    let identitySettings = null;
+
+    function notify(message, title = "Learn.lit account") {
+      if (typeof window.showToast === "function") window.showToast(title, message);
+      else {
+        const status = document.getElementById("auth-current-status");
+        if (status) { status.textContent = message; status.classList.remove("hidden"); }
+      }
+    }
+
+    async function publishIdentityUser(user) {
+      identityUser = user || null;
+      if (!user) {
+        window.dispatchEvent(new CustomEvent("learnlit-identity-auth", { detail: { user: null, role: "guest", isAdmin: false } }));
+        return;
+      }
+      const roles = Array.isArray(user.roles) ? user.roles : (user.appMetadata?.roles || []);
+      const role = roles.includes("admin") || roles.includes("teacher") ? "teacher" : roles.includes("learner") ? "student" : "guest";
+      let isAdmin = roles.includes("admin");
+      if (!isAdmin) {
+        try {
+          const response = await fetch("/api/teacher-requests", { headers: { Accept: "application/json" }, cache: "no-store" });
+          isAdmin = response.ok;
+        } catch (_) {}
+      }
+      window.learnlitIdentityUser = user;
+      window.learnlitIdentityEnabled = true;
+      window.dispatchEvent(new CustomEvent("learnlit-identity-auth", { detail: { user, role, isAdmin } }));
+    }
+
+    async function startIdentity() {
+      try {
+        identitySettings = await getSettings();
+        window.learnlitIdentitySettings = identitySettings;
+        window.learnlitIdentityEnabled = true;
+        await handleAuthCallback();
+        const current = await getUser();
+        await publishIdentityUser(current);
+        onAuthChange((_event, user) => { publishIdentityUser(user); });
+      } catch (error) {
+        window.learnlitIdentityEnabled = false;
+        const status = document.getElementById("auth-current-status");
+        if (status) {
+          status.textContent = "Netlify Identity is not enabled or could not be reached. The site administrator must enable Identity in Netlify before anyone can create an account or log in.";
+          status.classList.remove("hidden");
+        }
+        window.dispatchEvent(new CustomEvent("learnlit-identity-auth", { detail: { user: null, role: "guest", isAdmin: false } }));
+      }
+    }
+
+    const authForm = document.getElementById("auth-form");
+    authForm?.addEventListener("submit", async event => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const button = document.getElementById("auth-submit-btn");
+      const registering = !document.getElementById("auth-name-wrap")?.classList.contains("hidden");
+      const email = (document.getElementById("auth-email")?.value || "").trim().toLowerCase();
+      const password = document.getElementById("auth-password")?.value || "";
+      if (!window.learnlitIdentityEnabled) {
+        notify("Netlify Identity must be enabled before sign-in can be used.", "Sign-in unavailable");
+        return;
+      }
+      if (button) { button.disabled = true; button.textContent = "Please wait…"; }
+      try {
+        if (registering) {
+          const fullName = (document.getElementById("auth-name")?.value || "").trim();
+          const teacherRequested = Boolean(document.getElementById("auth-request-teacher")?.checked);
+          if (!fullName) throw new Error("Enter your full name.");
+          const data = { full_name: fullName };
+          if (teacherRequested) {
+            const qualification = document.getElementById("auth-qualification")?.value || "";
+            const course = document.getElementById("auth-course")?.value || "";
+            const institution = (document.getElementById("auth-institution")?.value || "").trim();
+            const year = document.getElementById("auth-year")?.value || "";
+            if (!qualification || !course || !institution || (!/graduate|practising teacher/i.test(qualification) && !year)) {
+              throw new Error("Complete your teacher qualification, course, institution and study year before applying.");
+            }
+            data.teacherApplication = {
+              status: "pending",
+              qualification: document.getElementById("auth-qualification")?.value || "",
+              course: document.getElementById("auth-course")?.value || "",
+              institution: (document.getElementById("auth-institution")?.value || "").trim(),
+              year: document.getElementById("auth-year")?.value || "Not applicable",
+              specificArea: (document.getElementById("auth-specific-area")?.value || "").trim()
+            };
+          }
+          await signup(email, password, data);
+          const current = await getUser();
+          if (current) {
+            await publishIdentityUser(current);
+            closeModal("auth-modal");
+            notify(teacherRequested ? "Your account is in Guest Mode until the administrator verifies your teacher application." : "Your learner account is ready.", "Account created");
+          } else {
+            notify("Check your email for the confirmation link. After confirming, return here and log in. Teacher applicants remain guests until approved.", "Confirm your email");
+          }
+        } else {
+          const user = await login(email, password);
+          await publishIdentityUser(user);
+          closeModal("auth-modal");
+          const roles = user.roles || user.appMetadata?.roles || [];
+          notify(roles.includes("guest") ? "Guest Mode: your teacher application is still awaiting administrator verification." : roles.includes("teacher") ? "Verified teacher access is enabled." : "You are signed in as a learner.", "Welcome");
+        }
+      } catch (error) {
+        notify(error.message || "Unable to complete sign-in.", "Account notice");
+      } finally {
+        if (button) { button.disabled = false; button.textContent = registering ? "Create account" : "Log in"; }
+      }
+    }, true);
+
+    document.getElementById("auth-header-btn")?.addEventListener("click", async event => {
+      if (!identityUser) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      try { await logout(); await publishIdentityUser(null); notify("You have been signed out.", "Logged out"); }
+      catch (error) { notify(error.message || "Sign out failed.", "Account notice"); }
+    }, true);
+
+    startIdentity();
   </script>
 </body>
 </html>
