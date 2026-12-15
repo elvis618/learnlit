@@ -1,0 +1,10 @@
+{
+  "name": "learnlit",
+  "private": true,
+  "type": "module",
+  "scripts": {},
+  "dependencies": {
+    "@netlify/identity": "^1.0.0",
+    "@netlify/functions": "^5.2.0"
+  }
+}
